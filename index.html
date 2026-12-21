@@ -1,1458 +1,895 @@
 <!DOCTYPE html>
-<html class="no-js" lang="en">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takrim Rahman Albi · AI & Full-Stack Engineer</title>
+<meta name="description" content="Takrim Rahman Albi, AI and full-stack engineer in London. LLM agents and MCP servers, high-throughput backend services in Python and Java, and payment systems on AWS.">
+<meta name="author" content="Takrim Rahman Albi">
+<meta name="theme-color" content="#06080c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Takrim Rahman Albi · AI & Full-Stack Engineer">
+<meta property="og:description" content="LLM agents and MCP servers, backend services at 10M+ records a day, and payments that never charge twice.">
+<meta property="og:url" content="https://takrim-rahman-albi.github.io/">
+<meta property="og:image" content="https://takrim-rahman-albi.github.io/images/profile_pic.jpg">
+<link rel="icon" href="images/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06080c; --bg2:#0a0e14; --surface:#0d131b; --surface2:#111923;
+  --line:#1a2431; --line2:#243243;
+  --text:#dbe4ee; --muted:#8392a3; --dim:#5a6878;
+  --mint:#4ef2c2; --blue:#7aa2ff; --violet:#b48cff; --amber:#ffc66d; --rose:#ff7a90;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Space Grotesk",system-ui,-apple-system,Segoe UI,sans-serif;
+  --radius:14px; --max:1140px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(78,242,194,.28);color:#fff}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+code,.mono{font-family:var(--mono)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 
-    <head>
-        <!-- start meta  -->
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-        <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
-        <meta name="google-site-verification" content="M1hmb9WVwcpZdaTFgxI45gMNVtNtOqhhpwet7PMsIRo"/>
-        <meta property="og:image" content="https://takrim-rahman-albi.github.io/images/My-logo-black.png">
-        <meta property="og:title" content="Takrim Rahman Albi - Data Scientist and Full Stack Web Developer">
-        <meta property="og:description"
-              content="  I am an enthusiastic Software Engineer and Data Scientist who loves to explore the domain of AI as well as the recent trends. My research interest primarily comprises of Computer Vision and Human Computer Interaction. However, scrutinizing the recent technologies regarding Blockchain and Quantum Computing is also another realm of my passion. On the other hand I work as a full stack web developer">
-        <meta name="keywords" content=" Data Science, AI, Django, Web Developer, Blockchain ">
-        <meta name="description"
-              content=" I am an enthusiastic Software Engineer and Data Scientist who loves to explore the domain of AI as well as the recent trends. My research interest primarily comprises of Computer Vision and Human Computer Interaction. However, scrutinizing the recent technologies regarding Blockchain and Quantum Computing is also another realm of my passion. On the other hand I work as a full stack web developer">
-        <meta name="msvalidate.01" content="92BB6C1F82310EB542CAD27CE96F6266"/>
-        <!-- end meta -->
-        <title>Takrim Rahman Albi</title>
-        <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="images/favicon.ico" type="image/x-icon">
-        <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900" rel="stylesheet">
-        <link rel="stylesheet" href="libs/font-awesome/css/font-awesome.min.css">
-        <link href="css/styles.css" rel="stylesheet">
-        <link rel="stylesheet" href="css/development_projects.css">
+/* background */
+#net{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.grid-bg{position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 80% -10%,rgba(122,162,255,.13),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(78,242,194,.08),transparent 60%),
+   linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/44px 44px,
+   linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/44px 44px,
+   var(--bg)}
+.grid-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,var(--bg) 100%)}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;background:linear-gradient(90deg,var(--mint),var(--blue),var(--violet));box-shadow:0 0 12px var(--mint)}
 
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-        <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-        <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css">
-        <link
-                href='https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800'
-                rel='stylesheet' type='text/css'>
-        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
-        <link href="css/clean-blog.min.css" rel="stylesheet">
-        <link href="css/clean-blog.css" rel="stylesheet">
-        <link href="css/card-style.css" rel="stylesheet">
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(6,8,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:-.02em}
+.logo .p{color:var(--mint)}
+.cursor{display:inline-block;width:8px;height:1.05em;background:var(--mint);vertical-align:-2px;margin-left:3px;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.nav-links{display:flex;gap:4px;align-items:center;font-family:var(--mono);font-size:13px}
+.nav-links a{padding:7px 11px;border-radius:8px;color:var(--muted);transition:color .2s,background .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:rgba(255,255,255,.04)}
+.nav-links a.active{color:var(--mint)}
+.nav-links a .n{color:var(--dim);margin-right:4px}
+.kbd-btn{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line2);background:var(--surface);border-radius:9px;padding:6px 10px;cursor:pointer;margin-left:8px;transition:border-color .2s,color .2s}
+.kbd-btn:hover{border-color:var(--mint);color:var(--text)}
+kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--text);background:var(--bg2)}
+.menu-btn{display:none;background:none;border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:13px;cursor:pointer}
 
-        <!-- <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css"
-            integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous"> -->
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--muted);border:1px solid var(--line2);background:rgba(13,19,27,.7);padding:6px 13px;border-radius:999px;margin-bottom:26px}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(78,242,194,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(78,242,194,0)}100%{box-shadow:0 0 0 0 rgba(78,242,194,0)}}
+.hello{font-family:var(--mono);color:var(--mint);font-size:14px;margin-bottom:12px}
+h1{font-size:clamp(44px,6.4vw,78px);line-height:1.08;letter-spacing:-.035em;font-weight:700;padding-bottom:.06em}
+h1 .grad{background:linear-gradient(100deg,#fff 0%,#cfe9ff 40%,var(--mint) 75%,var(--blue) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-family:var(--mono);font-size:clamp(15px,1.9vw,19px);color:var(--text);margin:18px 0 20px;min-height:1.6em}
+.role .pfx{color:var(--violet)}
+.role .typed{color:var(--text)}
+.role .cursor{background:var(--violet)}
+.lede{color:var(--muted);max-width:560px;font-size:17px}
+.lede b{color:var(--text);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;font-weight:500;padding:11px 18px;border-radius:10px;border:1px solid var(--line2);background:var(--surface);color:var(--text);transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--mint);box-shadow:0 8px 30px -10px rgba(78,242,194,.45)}
+.btn.primary{background:var(--mint);color:#04110c;border-color:var(--mint);font-weight:700}
+.btn.primary:hover{background:#7af7d4;box-shadow:0 10px 34px -8px rgba(78,242,194,.6)}
+.btn svg{width:16px;height:16px}
 
+/* terminal */
+.term{border:1px solid var(--line2);border-radius:var(--radius);background:linear-gradient(180deg,rgba(17,25,35,.92),rgba(10,14,20,.94));box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(78,242,194,.04),0 0 60px -20px rgba(122,162,255,.25);overflow:hidden;position:relative}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.term-title{flex:1;text-align:center;font-family:var(--mono);font-size:12px;color:var(--dim);margin-right:40px}
+.term-body{font-family:var(--mono);font-size:13.2px;line-height:1.75;padding:18px 20px 22px;min-height:372px;white-space:pre-wrap;word-break:break-word}
+.term-body .ps{color:var(--mint)}
+.term-body .cmd{color:#fff}
+.term-body .out{color:var(--muted)}
+.term-body .k{color:var(--blue)}
+.term-body .s{color:var(--amber)}
+.term-body .c{color:var(--dim)}
+.term-body .v{color:var(--violet)}
+.term-body .hl{color:var(--mint)}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
 
-    </head>
+/* metrics */
+.metrics{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(10,14,20,.55);backdrop-filter:blur(6px)}
+.metrics .wrap{display:grid;grid-template-columns:repeat(6,1fr)}
+.metric{padding:30px 18px;border-left:1px solid var(--line)}
+.metric:first-child{border-left:none}
+.metric .num{font-family:var(--mono);font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.03em;color:#fff}
+.metric .num .u{color:var(--mint)}
+.metric .lbl{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.4}
 
-    <body>
-    <!-- <div id="mobile-menu-open" class="shadow-large">
-        <i class="fa fa-bars" aria-hidden="true"></i>
-    </div> -->
-    <!-- End #mobile-menu-toggle -->
-    <!-- <header>
-        <div id="mobile-menu-close">
-            <span>Close</span> <i class="fa fa-times" aria-hidden="true"></i>
-        </div>
-        <ul id="menu" class="shadow">
-            <li>
-                <a href="#about">About</a>
-            </li>
-            <li>
-                <a href="#experience">Experience</a>
-            </li>
-            <li>
-                <a href="#education">Education</a>
-            </li>
-            <li>
-                <a href="#projects">Projects</a>
-            </li>
-            <li>
-                <a href="#skills">Skills</a>
-            </li>
-            <li>
-                <a href="#contact">Contact</a>
-            </li>
-        </ul>
-    </header> -->
-    <!-- End header -->
+/* sections */
+section{padding:110px 0 30px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:46px}
+.sec-head .idx{font-family:var(--mono);color:var(--mint);font-size:14px}
+.sec-head h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.025em;line-height:1.1}
+.sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent);align-self:center}
+.sec-head .cmt{font-family:var(--mono);font-size:12.5px;color:var(--dim);white-space:nowrap}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
 
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
-        <div class="container p-0">
+/* about */
+.about{display:grid;grid-template-columns:280px 1fr;gap:56px;align-items:start}
+.avatar{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line2);aspect-ratio:1/1.05}
+.avatar img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+.avatar::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,8,12,.85));z-index:1}
+.avatar::after{content:"";position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(0deg,rgba(78,242,194,.05) 0 1px,transparent 1px 4px)}
+.avatar .tag{position:absolute;left:14px;bottom:12px;z-index:3;font-family:var(--mono);font-size:11.5px;color:var(--mint)}
+.corner{position:absolute;width:18px;height:18px;border-color:var(--mint);border-style:solid;z-index:3}
+.corner.tl{top:8px;left:8px;border-width:2px 0 0 2px}.corner.br{bottom:8px;right:8px;border-width:0 2px 2px 0}
+.about p{color:var(--muted);margin-bottom:16px;font-size:17px}
+.about p b{color:var(--text);font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:26px}
+.fact{font-family:var(--mono);font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px}
+.fact .k{color:var(--dim);display:block;font-size:11.5px;margin-bottom:2px}
+.fact .v{color:var(--text)}
 
-            <a class="navbar-brand" href="index.html">
-                <img src="images/icon.png" alt="" style="width: 80px;">
-            </a>
-            <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse"
-                    data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                Menu
-                <i class="fas fa-bars"></i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarResponsive">
-                <ul class="navbar-nav ml-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#education">Education</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#research_experience">Research</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#projects">AI Projects</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#experience">Work Experience</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#development">Development</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#certification">Certification</a>
-                    </li>
-                    <!-- <li class="nav-item">
-                        <a class="nav-link" href="#skills">Skills</a>
-                    </li> -->
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+/* experience: git log */
+.log{position:relative;padding-left:34px}
+.log::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--mint),var(--blue) 45%,var(--line2))}
+.commit{position:relative;margin-bottom:26px}
+.commit::before{content:"";position:absolute;left:-31px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
+.commit.head::before{border-color:var(--mint);box-shadow:0 0 0 4px rgba(78,242,194,.15),0 0 18px var(--mint)}
+.card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(13,19,27,.88),rgba(10,14,20,.88));border-radius:var(--radius);padding:24px 26px;position:relative;overflow:hidden;transition:border-color .3s}
+.card:hover{border-color:var(--line2)}
+.card.glow::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(78,242,194,.09),transparent 45%)}
+.card.glow:hover::after{opacity:1}
+.c-meta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-family:var(--mono);font-size:12.5px;color:var(--dim);margin-bottom:8px}
+.hash{color:var(--amber)}
+.ref{color:var(--mint);border:1px solid rgba(78,242,194,.35);border-radius:6px;padding:0 7px}
+.c-title{font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.c-title .at{color:var(--muted);font-weight:400}
+.c-ctx{color:var(--muted);font-size:14.5px;margin:6px 0 14px}
+.sub{font-family:var(--mono);font-size:12.5px;color:var(--violet);margin:16px 0 6px}
+ul.bul{list-style:none}
+ul.bul li{position:relative;padding-left:20px;margin:7px 0;color:#c3ceda;font-size:15.5px}
+ul.bul li::before{content:"›";position:absolute;left:3px;top:-1px;color:var(--mint);font-family:var(--mono);font-weight:700}
+ul.bul li b{color:#fff;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-family:var(--mono);font-size:11.5px;color:var(--blue);background:rgba(122,162,255,.08);border:1px solid rgba(122,162,255,.2);padding:3px 9px;border-radius:6px}
+details.more summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:12.5px;color:var(--mint);margin-top:14px;user-select:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"+ ";}
+details.more[open] summary::before{content:"− ";}
 
+/* systems */
+.sys-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sys{display:flex;flex-direction:column}
+.sys .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}
+.sys .ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(78,242,194,.08);border:1px solid rgba(78,242,194,.25);color:var(--mint);font-family:var(--mono);font-size:15px;font-weight:700}
+.sys .where{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:right}
+.sys h3{font-size:19px;letter-spacing:-.01em;margin-bottom:6px}
+.sys p{color:var(--muted);font-size:14.5px;flex:1}
+.sys .big{font-family:var(--mono);font-size:26px;font-weight:700;color:#fff;margin-top:16px;letter-spacing:-.02em}
+.sys .big small{display:block;font-size:12px;font-weight:400;color:var(--dim);letter-spacing:0;margin-top:2px}
+.sys .ext{font-family:var(--mono);font-size:12.5px;color:var(--mint);margin-top:12px;display:inline-flex;gap:6px}
+.sys .ext:hover{text-decoration:underline}
 
-    <script src="js/scrollup_script.js"></script>
+/* open source */
+.prs{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:rgba(10,14,20,.85)}
+.prs-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px;color:var(--muted);background:rgba(255,255,255,.015);flex-wrap:wrap}
+.prs-head .live{display:inline-flex;align-items:center;gap:8px}
+.prs-head .live i{width:7px;height:7px;border-radius:50%;background:var(--dim);display:inline-block}
+.prs-head .live.on i{background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.pr{display:grid;grid-template-columns:22px 1fr auto;gap:14px;align-items:start;padding:17px 20px;border-bottom:1px solid var(--line);transition:background .2s}
+.pr:last-child{border-bottom:none}
+.pr:hover{background:rgba(255,255,255,.02)}
+.pr svg{width:17px;height:17px;margin-top:4px}
+.pr > div,.contact > *,.about > *,.hero .wrap > *,.sys-grid > *,.stack > *,.edu > *{min-width:0}
+.pr .repo,.pr .d,.links a{overflow-wrap:anywhere}
+.pr .repo{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.pr .repo b{color:var(--text);font-weight:500}
+.pr .t{font-weight:600;font-size:15.5px;margin:2px 0 3px;color:#fff}
+.pr .d{color:var(--muted);font-size:14px}
+.badge{font-family:var(--mono);font-size:11.5px;padding:3px 10px;border-radius:999px;border:1px solid;white-space:nowrap;margin-top:2px}
+.st-merged svg{color:var(--violet)} .st-merged .badge{color:var(--violet);border-color:rgba(180,140,255,.4);background:rgba(180,140,255,.08)}
+.st-open svg{color:#3fb950} .st-open .badge{color:#3fb950;border-color:rgba(63,185,80,.4);background:rgba(63,185,80,.08)}
+.st-closed svg{color:var(--rose)} .st-closed .badge{color:var(--rose);border-color:rgba(255,122,144,.4);background:rgba(255,122,144,.08)}
+.os-note{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:16px}
+.os-note b{color:var(--text);font-weight:500}
 
-    <div id="lead">
-        <div id="lead-content">
-            <img src="images/profile_pic.jpg" alt="Avatar" style="border-radius: 50%; width: 200px;">
-            <h1 style="margin-top: 20px;">Takrim Rahman Albi</h1>
-            <h2 style="margin-top: 20px; font-size: 2em;">Software Engineer | Data Scientist</h2>
-            <!-- <h4 style="display: inline-block; font-weight: 800;">Email : </h4>&nbsp;<h4 style="display: inline-block; color: #FFFFFF; margin-top: 20px;">takrim.rahman.albi@g.bracu.ac.bd</h4> -->
-            <!-- <div>
-                <ul class="social-icons">
-                    <li>
-                        <a href="#">
-                            <i class="fab fa-facebook-f icon"></i> </a>
-                    </li>
-                    <li>
-                        <a href="#"><i class="fab fa-twitter icon"></i></a>
-                    </li>
-                    <li>
-                        <a href="#"><i class="fab fa-linkedin-in icon"></i></a></li>
-                    <li>
-                        <a href="#"><i class="fab fa-google-plus-g icon"></i></a></li>
-                </ul>
-            </div> -->
-            <a href="CV_Takrim_Rahman_Albi.pdf" target="_blank" class="btn-rounded-white" style="margin-top: 30px;">Download
-                CV</a>
-        </div>
-        <!-- End #lead-content -->
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.stack .card h3{font-family:var(--mono);font-size:13.5px;color:var(--mint);font-weight:500;margin-bottom:4px}
+.stack .card .yrs{font-family:var(--mono);font-size:11.5px;color:var(--dim);float:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-family:var(--mono);font-size:12.5px;padding:5px 11px;border-radius:8px;border:1px solid var(--line2);background:var(--bg2);color:#c9d4df;transition:border-color .2s,color .2s,transform .2s}
+.chip:hover{border-color:var(--mint);color:#fff;transform:translateY(-1px)}
 
-        <div id="lead-overlay"></div>
+/* research */
+.paper{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;margin-bottom:22px}
+.award{font-family:var(--mono);font-size:11.5px;color:var(--amber);border:1px solid rgba(255,198,109,.4);background:rgba(255,198,109,.07);padding:3px 10px;border-radius:999px;display:inline-block;margin-top:10px}
+.paper .venue{font-family:var(--mono);font-size:12.5px;color:var(--dim);margin-top:4px}
+.paper .ico{font-family:var(--mono);font-size:12px;color:var(--amber);border:1px solid rgba(255,198,109,.35);border-radius:10px;padding:10px 12px;text-align:center;line-height:1.3}
+.ml-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px}
+.ml{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line2);font-size:15px}
+.ml span{color:#c3ceda}
+.ml em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--dim);white-space:nowrap}
+.ml:hover span{color:var(--mint)}
+.certs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.h3m{font-family:var(--mono);font-size:13px;color:var(--violet);margin:34px 0 12px}
 
-        <div id="lead-down">
-                    <span>
-                        <i class="fa fa-chevron-down" aria-hidden="true"></i>
-                    </span>
-        </div>
-        <!-- End #lead-down -->
+/* education */
+.edu{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.edu .yr{font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+.edu h3{font-size:18px;margin:4px 0 2px}
+.edu p{color:var(--muted);font-size:14.5px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.contact h3{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.03em;line-height:1.1;margin-bottom:16px}
+.contact p{color:var(--muted);font-size:17px;max-width:440px}
+.links{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+.links a{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:14px;color:var(--text);padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);transition:border-color .2s,transform .2s}
+.links a:hover{border-color:var(--mint);transform:translateX(4px)}
+.links a .k{color:var(--dim);width:72px}
+.links a svg{width:16px;height:16px;margin-left:auto;color:var(--dim)}
+form .term-body{min-height:auto;white-space:normal}
+.field{display:flex;gap:10px;align-items:baseline;margin-bottom:12px}
+.field label{color:var(--mint);white-space:nowrap;font-size:13px}
+.field input,.field textarea{flex:1;background:transparent;border:none;border-bottom:1px dashed var(--line2);color:#fff;font-family:var(--mono);font-size:13.5px;padding:4px 2px;outline:none;resize:vertical}
+.field input:focus,.field textarea:focus{border-bottom-color:var(--mint)}
+.field textarea{min-height:96px}
+.send{margin-top:8px}
+.form-msg{font-family:var(--mono);font-size:12.5px;margin-top:12px;color:var(--muted)}
+
+footer{margin-top:110px;border-top:1px solid var(--line);padding:30px 0 40px;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a:hover{color:var(--mint)}
+
+/* command palette */
+.cmdk{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;padding-top:14vh;background:rgba(3,5,8,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cmdk.open{display:flex}
+.cmdk-box{width:min(560px,92vw);border:1px solid var(--line2);border-radius:14px;background:#0b1118;box-shadow:0 40px 100px -20px rgba(0,0,0,.9),0 0 50px -20px rgba(78,242,194,.35);overflow:hidden;animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.97);opacity:0}}
+.cmdk-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.cmdk-in span{color:var(--mint);font-family:var(--mono)}
+.cmdk-in input{flex:1;background:none;border:none;outline:none;color:#fff;font-family:var(--mono);font-size:14.5px}
+.cmdk ul{list-style:none;max-height:340px;overflow:auto;padding:6px}
+.cmdk li{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;font-family:var(--mono);font-size:13.5px;color:var(--muted);cursor:pointer}
+.cmdk li .g{font-size:11px;color:var(--dim)}
+.cmdk li.sel{background:rgba(78,242,194,.09);color:#fff}
+.cmdk li.sel .g{color:var(--mint)}
+.cmdk .foot{display:flex;gap:16px;padding:9px 14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--dim)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,20px);opacity:0;z-index:120;font-family:var(--mono);font-size:13px;background:var(--surface2);border:1px solid var(--mint);color:var(--text);padding:10px 16px;border-radius:10px;transition:all .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1000px){
+  .hero .wrap{grid-template-columns:1fr;gap:44px}
+  .metrics .wrap{grid-template-columns:repeat(3,1fr)}
+  .metric:nth-child(4){border-left:none}
+  .metric:nth-child(n+4){border-top:1px solid var(--line)}
+  .sys-grid{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:200px 1fr;gap:34px}
+}
+@media (max-width:820px){
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:#06080c;border-bottom:1px solid var(--line);padding:10px 16px 16px}
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .kbd-btn{margin:8px 0 0;justify-content:center}
+  .about,.contact,.stack,.edu{grid-template-columns:1fr}
+  .avatar{max-width:220px}
+  .ml-grid{grid-template-columns:1fr}
+  .sec-head .cmt{display:none}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .sys-grid{grid-template-columns:1fr}
+  .metrics .wrap{grid-template-columns:repeat(2,1fr)}
+  .metric{border-left:1px solid var(--line)!important;border-top:1px solid var(--line)}
+  .metric:nth-child(odd){border-left:none!important}
+  .metric:nth-child(-n+2){border-top:none}
+  .card{padding:20px}
+  .term-body{font-size:12px;padding:14px;min-height:340px}
+  .log{padding-left:26px}.commit::before{left:-23px}.log::before{left:5px}
+  .pr{grid-template-columns:18px 1fr}.pr .badge{grid-column:2;justify-self:start}
+  .facts{grid-template-columns:1fr}
+  .paper{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+<div id="progress"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="p">~/</span>takrim<span class="cursor"></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about"><span class="n">01</span>about</a>
+      <a href="#experience"><span class="n">02</span>experience</a>
+      <a href="#systems"><span class="n">03</span>systems</a>
+      <a href="#open-source"><span class="n">04</span>open-source</a>
+      <a href="#stack"><span class="n">05</span>stack</a>
+      <a href="#research"><span class="n">06</span>research</a>
+      <a href="#contact"><span class="n">07</span>contact</a>
+      <button class="kbd-btn" id="cmdkBtn" aria-label="Open command palette"><kbd id="modKey">⌘</kbd><kbd>K</kbd></button>
     </div>
-    <!-- End #lead -->
-
-    <div id="about">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4">
-                    <h2 class="heading">About Me</h2>
-                </div>
-                <div class="col-md-8">
-                    <p class="text-justify">
-
-                        Having a curious mind and always willing to learn, I am an enthusiastic <b> Data Scientist &
-                        Software Engineer </b> who is ready to take challenges and provide something state of the art not
-                        only to the Science community but also to the
-                        Business domain. I work primarily as a <b>Software Engineer</b> at <a
-                            href="https://scrub-ai.com" target="_blank"> Scrub AI Holdings Limited</a> in the UK.
-                        On the other hand, I love doing reseach in the domain of <b> Computer Vision </b> and <b>
-                        Human-Computer-Interaction</b>. However,
-                        scrutinizing the recent technologies regarding Blockchain and Quantum Computing is another realm of
-                        my passion. I love traveling and reading books while doing voluntary research in Deep
-                        Learning and AI. Anyone
-                        willing to collaborate/ Learn and Teach in any of the domains of my interests is always welcome.
-
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- End #about -->
-
-
-    <div id="education" class="background-alt">
-        <h2 class="heading">Education</h2>
-        <div class="education-block" style="box-shadow: 5px 10px rgba(25, 25, 25, 0.08); background-color: #FFFFFF;">
-            <h3>BRAC UNIVERSITY</h3>
-            <span class="education-date">Jan 2016 - May 2020</span>
-            <h4>Bachelor of Science in Computer Science and Engineering</h4>
-            <p>
-
-                Completed the most exciting and important phase of my student life where I got to collaborate in many
-                research projects not only confining myself within the
-                boundaries of the university but also outside the frontier of the country. My undergraduate thesis project
-                was <em> Blockchain Based Categorical Information Transaction and Depository Framework.</em>
-
-
-            </p>
-        </div>
-        <!-- End .education-block -->
-
-        <!-- <div class="education-block" style="box-shadow: 5px 10px rgba(25, 25, 25, 0.08); background-color: #FFFFFF;">
-            <h3>Govt Rajendra College</h3>
-            <span class="education-date">July 2013 - May 2015</span>
-            <h4>H.S.C</h4>
-            <p>
-                Completed my Higher Secondary School where I prepared myself for the race to the Undergraduate Studies.
-            </p>
-        </div>
-
-        <div class="education-block" style="box-shadow: 5px 10px rgba(25, 25, 25, 0.08); background-color: #FFFFFF;">
-            <h3>Faridpur Zilla School</h3>
-            <span class="education-date">January 2012 - January 2013</span>
-            <h4>S.S.C</h4>
-            <p>
-                Completed my Secondary School where I prepared myself for the race to the next stage.
-            </p>
-        </div> -->
-        <!-- End .education-block -->
-    </div>
-
-
-    <div id="research_experience" style="padding: 75px 15px; border-bottom: 1px solid #dcd9d9;">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-5">
-                    <h2 class="heading">Research Experience</h2>
-                </div>
-
-                <div class="col-md-7">
-                    <div class="education-block" style="box-shadow: 5px 10px rgba(25, 25, 25, 0.08);">
-
-                        <a href="https://dl.acm.org/doi/10.1145/3392875" target="_blank">
-                            <h4 style="color: #007bff;">Learning from Tweets: Opportunities and Challenges to Inform Policy
-                                Making
-                                During Dengue Epidemic</h4>
-                        </a>
-                        <span style=" float: left;margin-bottom: 20px;">In Proceedings of the ACM on Human-Computer
-                                    Interaction. Vol. 4, Issue CSCW1, Article 65 (May 2020)</span>
-                        <div id="div_top_hypers" style="display: inline-block; margin-top: 20px;">
-                            <ul id="ul_top_hypers" style="display: inline-block;">
-                                <li style="display: inline-block;">
-                                    <label style="color: #003063; font-weight: 600;"> &#8227; Takrim Rahman Albi </label>
-                                </li>
-                                <li style="display: inline-block;">
-                                    &#8227; Farhana Shahid
-                                </li>
-                                <li style="display: inline-block;">
-                                    &#8227; Shahinul Hoque Ony
-                                </li>
-                                <li style="display: inline-block;">
-                                    &#8227; Sriram Chellappan
-                                </li>
-                                <li style="display: inline-block;">
-                                    &#8227; Aditya Vashistha
-                                </li>
-                                <li style="display: inline-block;">
-                                    &#8227; A. B. M. Alim Al Islam.
-                                </li>
-
-                            </ul>
-                        </div>
-
-                        <label style="color: #003063; font-weight: 700; margin-top: 10px;"> <i class="fas fa-award"></i>
-                            CSCW
-                            Honorable Mention Award</label>
-                    </div>
-
-
-                </div>
-
-
-            </div>
-        </div>
-
-
-    </div>
-
-
-    <div id="projects" class="background-alt">
-        <h2 class="heading">AI Projects</h2>
-        <div class="container">
-
-            <div id="row list-container">
-
-
-                <div class='list background-alt'>
-
-                    <div class="project shadow-large item ml-3">
-                        <div class="project-image">
-                            <img src="AI_project_images/heatmap.png" width="400px" alt=""/>
-                        </div>
-
-
-                        <div style="padding:10px ;">
-                            <h3> Omdena - Bangladesh Road Safety </h3>
-                            <p>
-                                Mentoring and Contributing to an Open-Source project that aims for AI4GOOD. Collecting data
-                                from different online and
-                                news sources along with the help of <a href="https://sigmind.ai">Sigmind.AI</a>, who
-                                provided with road-vehicle image dataset
-                                built by them, the project was a brilliant contribution collaborating with people from all
-                                over the world.
-
-                            </p>
-                            <a href="https://github.com/OmdenaAI/omdena-bangladesh-roadsafety" target="_blank">View
-                                Project</a>
-                        </div>
-
-                    </div>
-
-                    <div class="project shadow-large item">
-                        <div class="project-image">
-                            <img src="AI_project_images/objects.jpg" width="400px"/>
-                        </div>
-
-
-                        <div style="padding:10px ;">
-                            <h3>Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks</h3>
-                            <p>
-                                In this project my primary goal was to build a Unpaired image to image translation using
-                                Cycle-Consistency. Such such
-                                architecture I had to implement Cycle Consistency, Least Square and Identity Loss while
-                                building a U-NET architecture.
-                                This work was inspired from <a
-                                    href="https://openaccess.thecvf.com/content_ICCV_2017/papers/Zhu_Unpaired_Image-To-Image_Translation_ICCV_2017_paper.pdf">
-                                this </a> paper and with the help of
-                                <a href="https://www.coursera.org/learn/apply-generative-adversarial-networks-gans">DeepLearning.ai</a>
-
-                            </p>
-                            <a href="https://nbviewer.jupyter.org/github/Alvi-Rahman/GAN-Specialization/blob/master/C3%20-%20Apply%20Generative%20Adversarial%20Networks%20(GANs)/Week%203/Cycle_GAN.ipynb"
-                               target="_blank">View Project</a>
-                        </div>
-
-                    </div>
-
-                    <div class="project shadow-large item">
-                        <div class="project-image">
-                            <img src="AI_project_images/teaser_v3.jpg" width="400px"/>
-                        </div>
-
-
-                        <div style="padding:10px ;">
-                            <h3>Image-to-Image Translation with Conditional Adversarial Networks</h3>
-                            <p>
-                                Utilizing conditional GAN I implemented a Pix2Pix GAN that can convert aerial satellite
-                                imagery ("input") into map routes ("output"), as was done in the original paper.
-                                The architecture for the generator is a U-Net and is implemented from <a
-                                    href="https://openaccess.thecvf.com/content_ICCV_2017/papers/Zhu_Unpaired_Image-To-Image_Translation_ICCV_2017_paper.pdf">
-                                this </a> paper and with the help of
-                                <a href="https://www.coursera.org/learn/apply-generative-adversarial-networks-gans">DeepLearning.ai</a>
-                            </p>
-                            <a href="https://nbviewer.jupyter.org/github/Alvi-Rahman/GAN-Specialization/blob/master/C3%20-%20Apply%20Generative%20Adversarial%20Networks%20(GANs)/Week%202/PIX2PIX_GAN.ipynb"
-                               target="_blank">View Project</a>
-                        </div>
-
-                    </div>
-
-                    <div class="project shadow-large item">
-                        <div class="project-image">
-                            <img src="AI_project_images/pegasus-nmt.jpg" width="400px"/>
-                        </div>
-
-
-                        <div style="padding:10px ;">
-                            <h3>English Paraphrase tool using Neural-Machine Translation</h3>
-                            <p>
-                                Fine-Tuning Huggingface's Pegasus Transformer model using Google's PAWS along with MSR
-                                Paraphrase Corpus dataset, I built a paraphrase machine which is able to
-                                rephrase any english sentence of short and medium length. I used Django Framework to build
-                                to end user system.
-                            </p>
-                            <a href="https://github.com/Alvi-Rahman/Paraphrase-Tool-NMT"
-                               target="_blank">View Project</a>
-                        </div>
-
-                    </div>
-
-                    <div class="project shadow-large item">
-                        <div class="project-image">
-                            <img src="AI_project_images/chatbot-3589528_1920.jpg" width="400px"/>
-                        </div>
-
-
-                        <div style="padding:10px ;">
-                            <h3>Building Chatbot Using Reformer Model</h3>
-                            <p>
-                                In this project my primary task was to generate a dialogue between two bots by feeding
-                                conversations to the Reformer model and thus it will learn how to understand the
-                                context of each one. Not only will it learn how to answer questions but it will also know
-                                how to ask questions if it needs more info. I preprocessed the MultiWoz dataset
-                                for Reformer inputs and fed it into the pre-trained Reformer Model
-                            </p>
-                            <a href="https://nbviewer.jupyter.org/github/Alvi-Rahman/Natural-Language-Processing-Specialization/blob/master/4.%20Natural%20Language%20Processing%20with%20Attention%20Models/Week%204/Building%20Chatbots.ipynb"
-                               target="_blank">View Project</a>
-                        </div>
-
-                    </div>
-
-                    <div class="project shadow-large item">
-                        <div class="project-image">
-                            <img src="AI_project_images/jazz.jpg" width="420px"/>
-                        </div>
-
-                        <div style="padding:10px ;">
-                            <h3>Improvise a Jazz Solo with an LSTM Network</h3>
-                            <p>
-                                Training an DJ Model (LSTM Network) on a given dataset provided bt DeepLearning.ai. The task
-                                primarily involved preparing the training inputs and
-                                feeding it into the LSTM model. There were 78 unique values(notes) used to train and build
-                                the model.
-                            </p>
-                            <a href="https://nbviewer.jupyter.org/github/Alvi-Rahman/Deep-Learning-Full-Version/blob/master/5-Sequence_Models/Week-1/Assignment/Jazz_improvisation_with_LSTM/Improvise-a-Jazz-Solo-with-an-LSTM-Network-v3.ipynb"
-                               target="_blank">View Project</a>
-                        </div>
-
-                    </div>
-
-                    <div class="project shadow-large item">
-                        <div class="project-image">
-                            <img src="AI_project_images/auto-correct.png" width="400px"/>
-                        </div>
-
-                        <div style="padding:10px ;">
-                            <h3>Auto-correct using Minimum Edit Distance</h3>
-                            <p>
-                                Implemented a simple <i>Auto-Correct</i> algorithm using bayesian probabilistic model. For
-                                this i had to apply Minimum
-                                edit distance while switching different letters for auto-corrention as well as word
-                                recommendation.
-                            </p>
-                            <a href="https://nbviewer.jupyter.org/github/Alvi-Rahman/Natural-Language-Processing-Specialization/blob/master/2.%20Natural%20Language%20Processing%20with%20Probabilistic%20Models/Week%201/Autocorrect.ipynb"
-                               target="_blank">View Project</a>
-                        </div>
-
-                    </div>
-
-                    <div class="project shadow-large item">
-                        <div class="project-image">
-                            <img src="AI_project_images/BERT.jpg" width="400px"/>
-                        </div>
-
-                        <div style="padding:10px ;">
-                            <h3>Question Answering Using BERT</h3>
-                            <p>
-                                Bi-Directional Encoder Representation Transformer Abbreviated as <b><i>BERT</i></b> is an
-                                Encoder Transformer Networks
-                                proposed by Google in 2018. In this Project my primary objective was to use a pre-trained
-                                BERT model and preprocess the necessary data (such as masking and pairing)
-                                to feed into the model and finally evaluatng the models.
-                            </p>
-                            <a href="https://nbviewer.jupyter.org/github/Alvi-Rahman/Natural-Language-Processing-Specialization/blob/master/4.%20Natural%20Language%20Processing%20with%20Attention%20Models/Week%203/Question%20Answering%20Using%20Bert.ipynb"
-                               target="_blank">View Project</a>
-                        </div>
-
-                    </div>
-
-                    <div class="project shadow-large item">
-                        <div class="project-image">
-                            <img src="AI_project_images/transformerNews.png" width="500px"/>
-                        </div>
-
-                        <div style="padding:10px ;">
-                            <h3>Transformer Summarizer</h3>
-                            <p>
-                                In this project my task was to summerize news articles using self made transformers model.
-                                The dataset used was from <a
-                                    href="https://www.tensorflow.org/datasets/catalog/cnn_dailymail">cnn_dailymail</a>.
-                                Implementing both dot product attention and casual attention I built a complete langiage
-                                model which was used to summerize the texts given as input. Finally using greedy decoding as
-                                evaluation metrics I evaluated the model's performance.
-                            </p>
-                            <a href="https://nbviewer.jupyter.org/github/Alvi-Rahman/Natural-Language-Processing-Specialization/blob/master/4.%20Natural%20Language%20Processing%20with%20Attention%20Models/Week%202/Text%20Summerization%20Using%20Transformers%20models.ipynb"
-                               target="_blank">View Project</a>
-                        </div>
-
-                    </div>
-
-                    <div class="project shadow-large item">
-                        <div class="project-image">
-                            <img src="AI_project_images/sound.png"/>
-                        </div>
-
-                        <div style="padding:10px ;">
-                            <h3>Trigger Word Detection</h3>
-                            <p>
-                                In this project, my primary task was to construct a speech dataset and implement an
-                                algorithm(GRU) for trigger word detection (sometimes also called keyword detection, or
-                                wakeword detection).
-                                My trigger word was "Activate." Every time it hears me saying "activate," it will make a
-                                "chiming" sound.
-                            </p>
-                            <a href="https://nbviewer.jupyter.org/github/Alvi-Rahman/Deep-Learning-Full-Version/blob/master/5-Sequence_Models/Week-3/Assignment/Trigger_word_detection/Trigger-word-detection-v1.ipynb"
-                               target="_blank">View Project</a>
-                        </div>
-
-                    </div>
-
-                    <div class="project shadow-large item">
-                        <div class="project-image">
-                            <img src="AI_project_images/NMT.jpeg" width="400px"/>
-                        </div>
-
-                        <div style="padding:10px ;">
-                            <h3>Neural Machine Translation with Attention</h3>
-                            <p>
-                                Building a Neural Machine Translation (NMT) model to translate English-to-German texts.
-                                To achive this task, an attention mechanism was used to allow the decoder to access all
-                                relevant parts of the input sentence regardless of its length
-                                which can solve vanishing gradients for long sequences in the RNN along with LSTM network.
-                            </p>
-                            <a href="https://nbviewer.jupyter.org/github/Alvi-Rahman/Natural-Language-Processing-Specialization/blob/master/4.%20Natural%20Language%20Processing%20with%20Attention%20Models/Week%201/Neural%20Machine%20Translation%20with%20Attention.ipynb"
-                               target="_blank">View Project</a>
-                        </div>
-
-                    </div>
-
-                    <div class="project shadow-large item">
-                        <div class="project-image">
-                            <img src="AI_project_images/yolov3.jpg" width="400px"/>
-                        </div>
-
-                        <div style="padding:10px ;">
-                            <h3>Autonomous driving - Car detection : YOLO v3</h3>
-                            <p>
-                                Built the YOLO Object Detection algorithm by filtering with a threshold on class scores and
-                                Non-max suppression. Finally I evaluated the model using box-confidence.
-                                This project was an Assignment from <a
-                                    href="https://www.coursera.org/specializations/deep-learning"> DeepLearning
-                                Specialization</a> by DeepLearning.ai
-                            </p>
-                            <a href="https://nbviewer.jupyter.org/github/Alvi-Rahman/Deep-Learning-Full-Version/blob/master/4-Convolutional_Neural_Networks/Week-3/Assignment/Car_detection_for_Autonomous_Driving/Autonomous-driving-application-Car-detection-v3.ipynb"
-                               target="_blank">View Project</a>
-                        </div>
-
-                    </div>
-
-                </div>
-                <div class="arrows">
-                    <button id="arrowL" class="btn btn-primary" style="background-color: #9dbfe7f5;">
-                        <i class="fas fa-less-than" style="justify-content: center;"></i>
-                    </button>
-                    <button id="arrowR" class="btn btn-primary" style="background-color: #9dbfe7f5;">
-                        <i class="fas fa-greater-than"></i>
-                    </button>
-                </div>
-                <div>
-                    <a href="all_ai_projects.html" target="_blank">
-                        <button class="btn-custom"> See All Projects</button>
-                    </a>
-                </div>
-            </div>
-        </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="status"><span class="pulse"></span>building AI agents &amp; platform @ Scrub AI · London</div>
+      <div class="hello">&gt; hello, world. I'm</div>
+      <h1><span class="grad">Takrim Rahman Albi</span></h1>
+      <div class="role"><span class="pfx">$ </span><span class="typed" id="typed"></span><span class="cursor"></span></div>
+      <p class="lede">AI and full-stack engineer with <b>nearly 7 years</b> in production. I build <b>LLM agents and MCP servers</b>, backend services that move <b>10M+ records a day</b>, and payment systems where a retry can never charge twice. Python, Java, TypeScript and Go, on AWS.</p>
+      <div class="cta">
+        <a class="btn primary" href="#systems">view my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="https://github.com/Alvi-Rahman" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>github</a>
+        <a class="btn" href="https://www.linkedin.com/in/takrim-rahman-albi/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>linkedin</a>
+        <a class="btn" href="CV_Takrim_Rahman_Albi.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>cv.pdf</a>
+      </div>
     </div>
 
-    <div id="experience">
-        <h2 class="heading">Experience</h2>
-        <div id="experience-timeline">
+    <div class="term reveal" aria-label="Terminal summary">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">takrim@london: ~</span></div>
+      <div class="term-body" id="termBody"></div>
+      <div class="scan"></div>
+    </div>
+  </div>
+</header>
 
-            <div data-date="January 2024 – Ongoing">
-                <a href="https://scrub-ai.com" style="text-decoration: none;" target="_blank" rel="noopener noreferrer"> <img
-                        src="work_images/scrub_ai_logo.jpeg" alt="image"
-                        style="border-radius: 50%; width: 60px; margin-top: -15px;">
-                    <h3 class="work-class">Scrub AI Holdings Limited</h3></a>
-                <h4>Software Engineer</h4>
-                <div class="container jumbotron contribution-container">
-                    <h5><u><b>Significant Contribution:</b></u></h5>
-                    <ul>
-                        <li>Develop and introduce unit testing framework using pytest</li>
-                        <li>Migrate DB to SQLAlchemy ORM and optimize SQL queries</li>
-                    </ul>
-                </div>
-            </div>
+<div class="metrics">
+  <div class="wrap">
+    <div class="metric"><div class="num"><span data-count="10">0</span><span class="u">M+</span></div><div class="lbl">records a day through one Java service</div></div>
+    <div class="metric"><div class="num"><span data-count="1000" data-fmt="k">0</span><span class="u">+</span></div><div class="lbl">insurance docs a month via MCP</div></div>
+    <div class="metric"><div class="num"><span data-count="2.5" data-dec="1">0</span><span class="u">×</span></div><div class="lbl">throughput after moving to WebFlux</div></div>
+    <div class="metric"><div class="num"><span data-count="99.95" data-dec="2">0</span><span class="u">%</span></div><div class="lbl">availability on a payments platform</div></div>
+    <div class="metric"><div class="num"><span data-count="50">0</span><span class="u">K+</span></div><div class="lbl">customers on Stripe billing I owned</div></div>
+    <div class="metric"><div class="num"><span data-count="690">0</span><span class="u">+</span></div><div class="lbl">merged PRs at Scrub AI since 2024</div></div>
+  </div>
+</div>
 
-            <div data-date="May 2022 - January 2024">
-                <a href="https://hexaware.com" style="text-decoration: none;" target="_blank" rel="noopener noreferrer"> <img
-                        src="work_images/Hexaware_new_logo.svg.png" alt="image"
-                        style="border-radius: 20%; width: 100px; margin-top: -15px;">
-                    <h3 class="work-class">Hexaware Technologies Limited</h3></a>
-                <h4>Software Engineer Consultant</h4>
-                <div class="container jumbotron contribution-container">
-                    <h5><u><b>Significant Contribution (Rainbow Phi Limited):</b></u></h5>
-
-                    <ul>
-                        <li>
-                            Optimized NestJs backend infrastructure for scalability and performance.
-                        </li>
-                        <li>
-                            Orchestrated real-time Chat App with Socket.io and robust authentication.
-                        </li>
-                        <li>
-                            Engineered Logistics and End-to-end Delivery System with ShipEngine UPS and Gophr APIs.
-                        </li>
-                        <li>
-                            Seamlessly integrated Mangopay payment gateway for secure transactions.
-                        </li>
-                        <li>
-                            Architected Flux and Redux frontend for maintainable and scalable applications.
-                        </li>
-                        <li>
-                            Developed unified React Native mobile and responsive web apps.
-                        </li>
-                        <li>
-                            Implemented Notification service with FCM and AWS SNS for real-time delivery.
-                        </li>
-
-                    </ul>
-
-                    <h5><u><b>Significant Contribution (Talbot Underwritings Limited):</b></u></h5>
-
-                    <ul>
-                        <li>
-                            Pioneered efficient software systems for diverse financial risk models.
-                        </li>
-                        <li>
-                            Collaborated with Business Analysts for automated Agile processes.
-                        </li>
-                        <li>
-                            Employed skeletonization to streamline system architecture.
-                        </li>
-                        <li>
-                            Conducted code reviews and provided mentorship for adherence to standards.
-                        </li>
-                    </ul>
-
-
-                    <h5><u><b>Significant Contribution (PRMax):</b></u></h5>
-                    <ul>
-                        <li>
-                            Engineered email marketing platform optimization with multithreading.
-                        </li>
-                        <li>
-                            Introduced unit testing guidelines and pytest framework.
-                        </li>
-                        <li>
-                            Validated company email signatures using DKIM, DMARC, and SPF.
-                        </li>
-                        <li>
-                            Orchestrated Dockerization and CI/CD pipelines for automated deployment.
-                        </li>
-                        <li>
-                            Ensured system optimization and standardization through architectural principles.
-                        </li>
-                        <li>
-                            Automated cronjobs, reporting, and monitoring systems for efficiency.
-                        </li>
-
-                    </ul>
-                </div>
-            </div>
-
-            <div data-date="December 2021 – April 2022">
-                <a href="https://upaybd.com" style="text-decoration: none;" target="_blank" rel="noopener noreferrer"> <img
-                        src="work_images/Upay-Logo.jpg" alt="image"
-                        style="border-radius: 50%; width: 60px; margin-top: -15px;">
-                    <h3 class="work-class">UPAY (UCB Fintech Company Ltd)</h3></a>
-                <h4>Software Engineer</h4>
-                <div class="container jumbotron contribution-container">
-                    <h5><u><b>Significant Contribution:</b></u></h5>
-                    <ul>
-                        <li>Reduced transaction time from 1s to 300ms by implementing pub-sub model using NATS (nats-py)</li>
-                        <li>Optimized APIs and DB queries (ORM) using DB caching and distributed caching</li>
-                        <li>Implemented several APIs and services using Django and DRF while integrating them in a containerized Microservice System</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div data-date="March 2020 – December 2021">
-                <a href="https://gozayaan.com" style="text-decoration: none;" target="_blank" rel="noopener noreferrer">
-                    <img src="work_images/gz-image.svg" alt="image"
-                         style="border-radius: 50%; width: 40px; margin-top: -15px;">
-                    <h3 class="work-class">Go Zayaan</h3></a>
-                <h4>Software Engineer</h4>
-                <div class="container jumbotron contribution-container">
-                    <h5><u><b>Significant Contribution:</b></u></h5>
-                    <ul>
-                        <li>Developed Backend system using Django and DRF while using Elastic Search to fasten the API responses to 700ms</li>
-                        <li>Developed asynchronous APIs using distributed MQ (Celery)</li>
-                        <li>Designed and integrated different payment gateways</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div data-date="August 2021 – March 2022">
-                <a href="https://deeplearning.ai" style="text-decoration: none;" target="_blank" rel="noopener noreferrer">
-                    <img src="work_images/deeplearning-ai.png" alt="image"
-                         style="border-radius: 50%; width: 40px; margin-top: -15px; padding-right: 5px;">
-                    <h3 class="work-class">DeepLearning.AI</h3></a>
-                <h4>Mentor | CQA </h4>
-                <div class="container jumbotron contribution-container">
-                    <h5><u><b>Contributions:</b></u></h5>
-                    <ul>
-                        <li>Support and Provide necessary solutions to learners and raise issues to the community</li>
-                        <li>Create Gist and discuss various bugs and issues</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div data-date="April 2021 – December 2021">
-                <a href="https://omdena.com/" style="text-decoration: none;" target="_blank" rel="noopener noreferrer"> <img
-                        src="work_images/omdena.png" alt="image"
-                        style="border-radius: 50%; width: 40px; margin-top: -15px;">
-                    <h3 class="work-class">Omdena</h3></a>
-                <h4>Mentor | Data Scientist</h4>
-                <div class="container jumbotron contribution-container">
-                    <h5><u><b>Contributions:</b></u></h5>
-                    <ul>
-                        <li>Mentor AI projects </li>
-                        <li>Conducted Various AI workshops and tech the community</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div data-date="August 2019 – March 2021">
-                <a href="https://codewareltd.com" style="text-decoration: none;" target="_blank" rel="noopener noreferrer">
-                    <img src="work_images/codeware.png" alt="image"
-                         style="border-radius: 50%; width: 40px; margin-top: -15px;">
-                    <h3 class="work-class">Codeware Limited</h3></a>
-                <h4>Data Scientist</h4>
-                <div class="container jumbotron contribution-container">
-                    <h5><u><b>Significant Contribution:</b></u></h5>
-                    <ul>
-                        <li>Create APIs Using DRF and MongoDB</li>
-                        <li>Built SDKs using Graph API, Google App, Twitter App and many other social apps</li>
-                        <li>Built Full Stack application using React and Django</li>
-                    </ul>
-                </div>
-            </div>
+<main>
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">01.</span><h2>about</h2><span class="rule"></span><span class="cmt">// cat README.md</span></div>
+    <div class="about">
+      <div class="avatar reveal">
+        <img src="images/profile_pic.jpg" alt="Takrim Rahman Albi" width="355" height="372" loading="lazy">
+        <span class="corner tl"></span><span class="corner br"></span>
+        <span class="tag">● online · UTC+0</span>
+      </div>
+      <div class="reveal">
+        <p>I like owning a component end to end: <b>the spec, the design, the code, the tests, the deploy and the pager.</b> Most of my career has been backend systems that move a lot of data or a lot of money, and for the last few years more and more of that work has been AI.</p>
+        <p>At <b>Scrub AI</b> I build the platform behind an enterprise SaaS that processes insurance submissions for <b>40+ insurers</b>: MCP servers that let Claude read insurance documents, a multi-agent review system with human approval, and the Java and Python services underneath them. I also run onboarding calls with client engineering teams and write the docs and SDK they integrate with.</p>
+        <p>Before that I spent nearly four years in regulated environments: Lloyd's of London insurance, Stripe billing for a marketplace, and fintech payments in Dhaka. I mentor engineers, spend a fair share of my week in code review, and send fixes upstream to the open-source tools I use.</p>
+        <div class="facts">
+          <div class="fact"><span class="k">location</span><span class="v">London, UK · remote-friendly</span></div>
+          <div class="fact"><span class="k">focus</span><span class="v">AI agents · backend · payments</span></div>
+          <div class="fact"><span class="k">experience</span><span class="v">~7 years in production</span></div>
+          <div class="fact"><span class="k">open_to</span><span class="v hl" style="color:var(--mint)">senior backend / AI / platform roles</span></div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">02.</span><h2>experience</h2><span class="rule"></span><span class="cmt">// git log --graph career</span></div>
+    <div class="log">
+
+      <div class="commit head reveal">
+        <div class="card glow">
+          <div class="c-meta"><span class="hash">a7e2c01</span><span class="ref">HEAD → main</span><span>Jan 2024 – present</span><span>London</span></div>
+          <div class="c-title">Software Engineer, AI &amp; Platform <span class="at">@ Scrub AI</span></div>
+          <div class="c-ctx">Enterprise B2B SaaS processing insurance submissions for 40+ insurers. Six-person cross-functional team; I shape the technical roadmap with the CTO and Head of Product.</div>
+          <div class="sub">## ai agents &amp; mcp</div>
+          <ul class="bul">
+            <li>Built <b>ingest-mcp</b>, a production MCP server that lets Claude extract data from insurance slips, PDFs and property schedules, with OAuth, permission checks and scoped tools. It processes <b>1,000+ documents a month</b>, and a specialty insurer chose it over a competing product for its source traceability.</li>
+            <li>Designed and built most of a <b>multi-agent review system</b> on LangGraph and the Claude Agent SDK, with human approval, Postgres checkpointing and Ragas evaluations. Data accuracy rose to <b>99%</b> and processing time fell 30%; the agentic chat on top is used by <b>92% of users</b>.</li>
+            <li>Built <b>duckGPT</b>, a Codex and Claude code review agent in GitHub Actions with an MCP tool bridge, sandboxed execution and secret redaction. Median time to merge fell from 2.4 to 2.0 days.</li>
+          </ul>
+          <details class="more">
+            <summary>show full diff</summary>
+            <ul class="bul">
+              <li>Measured ingest-mcp against reviewed ground truth: <b>100% row-level match</b> on 120 sublimit and deductible rows across 17 slips, with account details extracted in 28–45 seconds.</li>
+              <li>Built <b>Scrub Suggestions</b> after showing machine processing was only 21% of review time across 284 submissions: reviews became up to <b>3× faster with up to 10× fewer clicks</b>.</li>
+              <li>Built Excel formula extraction that reads worksheet XML and maps dependencies for downstream classifiers, agreeing with human labelling <b>96.5%</b> of the time on a 564-spreadsheet benchmark.</li>
+              <li>Kept client data inside our AWS account for ISO certification: Claude only through Amazon Bedrock, fine-tuned Qwen3 models self-hosted on EC2 GPUs, and human approval for high-impact AI changes.</li>
+            </ul>
+            <div class="sub">## platform, performance &amp; reliability</div>
+            <ul class="bul">
+              <li>Raised geocoding throughput <b>2.5× to about 10,000 records/sec</b> by moving a Java 21 Spring Boot service handling 10M+ records a day to non-blocking WebFlux.</li>
+              <li>Split large uploads into parallel subtasks and moved GPU- and CPU-heavy work into separate services; median small-sheet processing fell from <b>15.2 to 8.7 seconds</b>.</li>
+              <li>Designed the platform's API key system end to end: hashed-at-rest storage, show-once issuance, expiry and reissue, per-user scoping and tiered authorization.</li>
+              <li>Built CloudWatch and OpenTelemetry observability across seven microservices and a Slack and email alerting platform now used company-wide. On the on-call rotation, writing postmortems and runbooks.</li>
+              <li>Right-sized pods and added autoscaling, anti-affinity and topology spread on production EKS. Wrote our Terraform and run blue-green deployments.</li>
+              <li>Raised test coverage from <b>30% to 80%</b> on the backend and 0% to 85% on the frontend, and halved integration test time with parallel CI.</li>
+            </ul>
+            <div class="sub">## client delivery</div>
+            <ul class="bul">
+              <li>Led integration and onboarding calls with <b>15+ client engineering and IT teams</b> and helped 10+ integrate directly with our APIs: OAuth 2.0, API keys, production readiness and post-launch support.</li>
+              <li>Wrote the integration guides, Postman collections, API docs and client SDK, and ship client requirements to production in 2–5 days at standard priority and same-day when urgent.</li>
+            </ul>
+          </details>
+          <div class="tags"><span class="tag">LangGraph</span><span class="tag">Claude Agent SDK</span><span class="tag">MCP</span><span class="tag">Bedrock</span><span class="tag">FastAPI</span><span class="tag">Java 21 · WebFlux</span><span class="tag">EKS</span><span class="tag">Terraform</span><span class="tag">Next.js</span></div>
+        </div>
+      </div>
+
+      <div class="commit reveal">
+        <div class="card glow">
+          <div class="c-meta"><span class="hash">5d19f3b</span><span>May 2022 – Jan 2024</span><span>London</span></div>
+          <div class="c-title">Software Engineering Consultant <span class="at">@ Hexaware Technologies UK</span></div>
+          <div class="c-ctx">Global IT consultancy with 25,000+ employees. Placed with two clients.</div>
+          <div class="sub">## talbot underwriting · lloyd's of london</div>
+          <ul class="bul">
+            <li>Turned underwriters' and actuaries' Excel pricing models into signed-off specs, then built the Django and React replacement. Risk rating fell from about <b>two hours to 30 minutes</b>; pricing turnaround from 2–3 days to 3–6 hours.</li>
+            <li>Led the REST-to-GraphQL migration across React, NestJS and Django and tuned PostgreSQL, cutting latency on the busiest endpoints by <b>about a third</b>. Mentored three developers and a QA engineer, with coverage above 87%.</li>
+          </ul>
+          <div class="sub">## rainbow marketplace · payments</div>
+          <ul class="bul">
+            <li>Owned Stripe Checkout, subscriptions and entitlements for <b>50,000+ customers</b>, and scaled Java and Python services on AWS to twice the transaction volume with no peak-load failures.</li>
+            <li>Verified webhook signatures and deduplicated events so retries could never apply a payment twice; Kafka consumers with commit-after-processing, bounded retries and a dead-letter topic. Cut MTTR by <b>45%</b> at <b>99.95%</b> availability.</li>
+          </ul>
+          <div class="tags"><span class="tag">Django</span><span class="tag">Spring Boot</span><span class="tag">GraphQL</span><span class="tag">NestJS</span><span class="tag">Stripe</span><span class="tag">Kafka</span><span class="tag">AKS</span></div>
+        </div>
+      </div>
+
+      <div class="commit reveal">
+        <div class="card glow">
+          <div class="c-meta"><span class="hash">3c80a7e</span><span>Dec 2021 – Apr 2022</span><span>Dhaka</span></div>
+          <div class="c-title">Software Engineer <span class="at">@ UPAY (UCB Fintech)</span></div>
+          <ul class="bul">
+            <li>Moved <b>100,000+ daily payment events</b> to asynchronous Django services on a pub/sub design, with Go on the highest-concurrency paths, cutting p95 latency from <b>1,000 ms to 300 ms</b>. Idempotent callbacks and atomic writes prevented duplicate transactions.</li>
+            <li>Added a cascading Redis cache to cut database load at peak transaction volume.</li>
+          </ul>
+          <div class="tags"><span class="tag">Django ASGI</span><span class="tag">RabbitMQ</span><span class="tag">NATS</span><span class="tag">Go</span><span class="tag">Redis</span></div>
+        </div>
+      </div>
+
+      <div class="commit reveal">
+        <div class="card glow">
+          <div class="c-meta"><span class="hash">0f4b2d9</span><span>Mar 2020 – Dec 2021</span><span>Dhaka</span></div>
+          <div class="c-title">Software Engineer <span class="at">@ Go Zayaan</span></div>
+          <ul class="bul">
+            <li>Built flight and hotel search in Python and Elasticsearch for <b>100,000+ requests a day</b>, cutting PostgreSQL query times by <b>65%</b>.</li>
+            <li>Unified card, bank and mobile wallet gateways behind one integration layer with standard reconciliation.</li>
+          </ul>
+          <div class="tags"><span class="tag">Django</span><span class="tag">Elasticsearch</span><span class="tag">PostgreSQL</span><span class="tag">Celery</span></div>
+        </div>
+      </div>
+
+      <div class="commit reveal">
+        <div class="card glow">
+          <div class="c-meta"><span class="hash">init</span><span>earlier</span></div>
+          <div class="c-title">Data Scientist <span class="at">@ Codeware</span> · Mentor <span class="at">@ DeepLearning.AI &amp; Omdena</span></div>
+          <ul class="bul">
+            <li>APIs in Django REST Framework and MongoDB, social platform SDKs and full-stack React/Django apps at Codeware.</li>
+            <li>Community mentor and CQA for DeepLearning.AI courses; mentored the Omdena Bangladesh Road Safety AI4Good project and ran AI workshops.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="systems">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">03.</span><h2>selected systems</h2><span class="rule"></span><span class="cmt">// ls ./shipped</span></div>
+    <div class="sys-grid">
+      <article class="card glow sys reveal">
+        <div class="top"><div class="ico">{ }</div><div class="where">scrub ai<br>production</div></div>
+        <h3>ingest-mcp</h3>
+        <p>MCP server that lets Claude extract sublimits, deductibles and locations from slips, PDFs and property schedules. OAuth, permission checks, scoped tools, and a source for every value.</p>
+        <div class="big">100%<small>row-level match on 120 rows across 17 slips</small></div>
+        <div class="tags"><span class="tag">MCP</span><span class="tag">OAuth</span><span class="tag">Python</span></div>
+      </article>
+      <article class="card glow sys reveal">
+        <div class="top"><div class="ico">⇄</div><div class="where">scrub ai<br>production</div></div>
+        <h3>Multi-agent review</h3>
+        <p>LangGraph and Claude Agent SDK agents that review insurance submissions, with human approval gates, Postgres checkpointing and Ragas evals, plus an agentic chat on top.</p>
+        <div class="big">99%<small>data accuracy · 92% of users on the chat</small></div>
+        <div class="tags"><span class="tag">LangGraph</span><span class="tag">Ragas</span><span class="tag">Qdrant</span></div>
+      </article>
+      <article class="card glow sys reveal">
+        <div class="top"><div class="ico">λ</div><div class="where">scrub ai<br>internal</div></div>
+        <h3>duckGPT</h3>
+        <p>Codex and Claude code review agent running in GitHub Actions, with an MCP tool bridge, sandboxed execution and secret redaction.</p>
+        <div class="big">2.4 → 2.0d<small>median time to merge</small></div>
+        <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Codex</span><span class="tag">Claude</span></div>
+      </article>
+      <article class="card glow sys reveal">
+        <div class="top"><div class="ico">⚡</div><div class="where">scrub ai<br>java 21</div></div>
+        <h3>Reactive geocoder</h3>
+        <p>Moved a Spring Boot service handling 10M+ records a day from thread-per-request to non-blocking WebFlux, with Protocol Buffers contracts for the gRPC layer.</p>
+        <div class="big">~10k/s<small>records per second · 2.5× throughput</small></div>
+        <div class="tags"><span class="tag">WebFlux</span><span class="tag">gRPC</span><span class="tag">Protobuf</span></div>
+      </article>
+      <article class="card glow sys reveal">
+        <div class="top"><div class="ico">$</div><div class="where">rainbow<br>marketplace</div></div>
+        <h3>Idempotent billing</h3>
+        <p>Stripe Checkout, subscriptions and entitlements with signature-verified, deduplicated webhooks and Kafka consumers with a dead-letter topic, so no payment is ever applied twice.</p>
+        <div class="big">50K+<small>customers · 2× transaction volume</small></div>
+        <div class="tags"><span class="tag">Stripe</span><span class="tag">Kafka</span><span class="tag">Spring Boot</span></div>
+      </article>
+      <article class="card glow sys reveal">
+        <div class="top"><div class="ico">◎</div><div class="where">open source<br>public repo</div></div>
+        <h3>insurance-docs-mcp</h3>
+        <p>Read-only MCP server, connected to ChatGPT as a custom plugin, that extracts and validates SOVs and slips and returns the source cell of every value. OAuth resource server, per-org isolation, CI-gated evals.</p>
+        <div class="big">31<small>tests · deployed on Render</small></div>
+        <a class="ext" href="https://github.com/Alvi-Rahman/insurance-docs-mcp" target="_blank" rel="noopener">→ github.com/Alvi-Rahman/insurance-docs-mcp</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="open-source">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">04.</span><h2>open source</h2><span class="rule"></span><span class="cmt">// gh pr list --author @me</span></div>
+    <div class="prs reveal">
+      <div class="prs-head"><span>upstream pull requests</span><span class="live" id="liveFlag"><i></i><span id="liveText">status from github</span></span></div>
+      <div id="prList"></div>
+    </div>
+    <p class="os-note reveal">also: patches proposed to <b>Django</b> (psycopg timestamptz loader), <b>FastAPI</b> (lazy-initialised OAuth2 bearer schemes) and <b>Requests</b> (replaying stream read errors).</p>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">05.</span><h2>stack</h2><span class="rule"></span><span class="cmt">// cat package.json | jq .dependencies</span></div>
+    <div class="stack">
+      <div class="card glow reveal"><span class="yrs">3 yrs</span><h3>ai_engineering</h3>
+        <div class="chips"><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">Claude Agent SDK</span><span class="chip">OpenAI Codex</span><span class="chip">MCP servers</span><span class="chip">RAG · Qdrant</span><span class="chip">Ragas evals</span><span class="chip">Amazon Bedrock</span><span class="chip">AWS Textract</span><span class="chip">Qwen3 fine-tuning</span></div></div>
+      <div class="card glow reveal"><span class="yrs">6+ yrs</span><h3>backend</h3>
+        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Django</span><span class="chip">Celery</span><span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">WebFlux</span><span class="chip">Go</span><span class="chip">NestJS</span><span class="chip">REST</span><span class="chip">GraphQL</span><span class="chip">gRPC · Protobuf</span></div></div>
+      <div class="card glow reveal"><span class="yrs">data</span><h3>storage_and_streams</h3>
+        <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">Elasticsearch</span><span class="chip">MongoDB</span><span class="chip">DynamoDB</span><span class="chip">Kafka</span><span class="chip">RabbitMQ</span><span class="chip">NATS</span><span class="chip">SQS</span></div></div>
+      <div class="card glow reveal"><span class="yrs">infra</span><h3>cloud_and_devops</h3>
+        <div class="chips"><span class="chip">AWS</span><span class="chip">EKS</span><span class="chip">Azure AKS</span><span class="chip">GCP</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Terraform</span><span class="chip">GitHub Actions</span><span class="chip">blue-green deploys</span><span class="chip">OpenTelemetry</span><span class="chip">CloudWatch</span></div></div>
+      <div class="card glow reveal"><span class="yrs">4 yrs</span><h3>payments</h3>
+        <div class="chips"><span class="chip">Stripe</span><span class="chip">subscriptions</span><span class="chip">webhooks</span><span class="chip">SCA / 3DS</span><span class="chip">KYC</span><span class="chip">idempotency</span><span class="chip">reconciliation</span><span class="chip">PCI-DSS</span></div></div>
+      <div class="card glow reveal"><span class="yrs">quality</span><h3>frontend_testing_security</h3>
+        <div class="chips"><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">pytest</span><span class="chip">JUnit</span><span class="chip">Testcontainers</span><span class="chip">Playwright</span><span class="chip">k6</span><span class="chip">OAuth 2.0 · OIDC</span><span class="chip">JWT</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">06.</span><h2>research &amp; earlier ml</h2><span class="rule"></span><span class="cmt">// git log --before=2022</span></div>
+    <a class="card glow paper reveal" href="https://dl.acm.org/doi/10.1145/3392875" target="_blank" rel="noopener">
+      <div class="ico">ACM<br>CSCW</div>
+      <div>
+        <div class="c-title">Learning from Tweets: Opportunities and Challenges to Inform Policy Making During Dengue Epidemic</div>
+        <div class="venue">Proceedings of the ACM on Human-Computer Interaction · Vol. 4, CSCW1, Article 65 · May 2020</div>
+        <div class="venue">Takrim Rahman Albi, Farhana Shahid, Shahinul Hoque Ony, Sriram Chellappan, Aditya Vashistha, A. B. M. Alim Al Islam</div>
+        <span class="award">★ CSCW Honorable Mention Award</span>
+      </div>
+    </a>
+
+    <div class="h3m reveal">## ml projects</div>
+    <div class="ml-grid reveal">
+      <a class="ml" href="https://github.com/Alvi-Rahman/Paraphrase-Tool-NMT" target="_blank" rel="noopener"><span>Paraphrase tool · fine-tuned Pegasus</span><em>nlp · django</em></a>
+      <a class="ml" href="https://github.com/OmdenaAI/omdena-bangladesh-roadsafety" target="_blank" rel="noopener"><span>Omdena · Bangladesh road safety</span><em>cv · ai4good</em></a>
+      <a class="ml" href="https://github.com/Alvi-Rahman/Point-of-Care-in-Non-Invasive-Manner-for-Anemic-and-Non-Anemic-Patients" target="_blank" rel="noopener"><span>Non-invasive anaemia detection</span><em>health · cv</em></a>
+      <a class="ml" href="https://nbviewer.jupyter.org/github/Alvi-Rahman/GAN-Specialization/blob/master/C3%20-%20Apply%20Generative%20Adversarial%20Networks%20(GANs)/Week%203/Cycle_GAN.ipynb" target="_blank" rel="noopener"><span>Unpaired image translation · CycleGAN</span><em>gan</em></a>
+      <a class="ml" href="https://nbviewer.jupyter.org/github/Alvi-Rahman/GAN-Specialization/blob/master/C3%20-%20Apply%20Generative%20Adversarial%20Networks%20(GANs)/Week%202/PIX2PIX_GAN.ipynb" target="_blank" rel="noopener"><span>Satellite → map routes · Pix2Pix</span><em>gan</em></a>
+      <a class="ml" href="https://nbviewer.jupyter.org/github/Alvi-Rahman/Natural-Language-Processing-Specialization/blob/master/4.%20Natural%20Language%20Processing%20with%20Attention%20Models/Week%202/Text%20Summerization%20Using%20Transformers%20models.ipynb" target="_blank" rel="noopener"><span>Transformer news summarizer</span><em>nlp</em></a>
+      <a class="ml" href="https://nbviewer.jupyter.org/github/Alvi-Rahman/Natural-Language-Processing-Specialization/blob/master/4.%20Natural%20Language%20Processing%20with%20Attention%20Models/Week%203/Question%20Answering%20Using%20Bert.ipynb" target="_blank" rel="noopener"><span>Question answering with BERT</span><em>nlp</em></a>
+      <a class="ml" href="https://nbviewer.jupyter.org/github/Alvi-Rahman/Natural-Language-Processing-Specialization/blob/master/4.%20Natural%20Language%20Processing%20with%20Attention%20Models/Week%204/Building%20Chatbots.ipynb" target="_blank" rel="noopener"><span>Dialogue bot with Reformer</span><em>nlp</em></a>
+      <a class="ml" href="https://nbviewer.jupyter.org/github/Alvi-Rahman/Deep-Learning-Full-Version/blob/master/4-Convolutional_Neural_Networks/Week-3/Assignment/Car_detection_for_Autonomous_Driving/Autonomous-driving-application-Car-detection-v3.ipynb" target="_blank" rel="noopener"><span>Car detection · YOLO</span><em>cv</em></a>
+      <a class="ml" href="https://github.com/Alvi-Rahman/Parkinson-Disease-NN" target="_blank" rel="noopener"><span>Parkinson's disease classifier</span><em>health · nn</em></a>
     </div>
 
-    <!--  Very Important  -->
-    <!-- <div id="development" class="background-alt">
-        <h2 class="heading">Development</h2>
-        <div id="container">
-
-            <div id="row list-container">
-
-
-                <div class='list background-alt'>
-
-                    <div class="project shadow-large item_dev">
-                        <div class="project-image">
-                            <img src="AI_project_images/chatbot-3589528_1920.jpg" width="400px" />
-                        </div>
-
-
-                        <div style="padding:10px ;">
-                            <h3>iDesk360 - Customer support system | Social media management tool</h3>
-                            <p>
-                                In this project my primary task was to generate a dialogue between two bots by feeding
-                                conversations to the Reformer model and thus it will learn how to understand the
-                                context of each one. Not only will it learn how to answer questions but it will also know
-                                how to ask questions if it needs more info. I preprocessed the MultiWoz dataset
-                                for Reformer inputs and fed it into the pre-trained Reformer Model
-                            </p>
-                            <a href="https://github.com/Alvi-Rahman/Natural-Language-Processing-Specialization/blob/master/4.%20Natural%20Language%20Processing%20with%20Attention%20Models/Week%204/Building%20Chatbots.ipynb"
-                                target="_blank">View Project</a>
-                        </div>
-
-                    </div>
-                    <div class="project shadow-large item_dev">
-                        <div class="project-image">
-                            <img src="AI_project_images/jazz.jpg" width="420px" />
-                        </div>
-
-                        <div style="padding:10px ;">
-                            <h3>GSMRiders.com - Smart phone review, news, rumors</h3>
-                            <p>
-                                Training an DJ Model (LSTM Network) on a given dataset provided bt DeepLearning.ai. The task
-                                primarily involved preparing the training inputs and
-                                feeding it into the LSTM model. There were 78 unique values(notes) used to train and build
-                                the model.
-                            </p>
-                            <a href="https://github.com/Alvi-Rahman/Deep-Learning-Coursera---deeplearning.ai/blob/master/5.%20Sequence%20Models/Improvise%20a%20Jazz%20Solo%20with%20an%20LSTM%20Network%20-%20v1.ipynb"
-                                target="_blank">View Project</a>
-                        </div>
-
-                    </div>
-                    <div class="project shadow-large item_dev">
-                        <div class="project-image">
-                            <img src="AI_project_images/BERT.jpg" width="400px" />
-                        </div>
-
-                        <div style="padding:10px ;">
-                            <h3>Question Answering Using BERT</h3>
-                            <p>
-                                Bi-Directional Encoder Representation Transformer Abbreviated as <b><i>BERT</i></b> is an
-                                Encoder Transformer Networks
-                                proposed by Google in 2018. In this Project my primary objective was to use a pre-trained
-                                BERT model and preprocess the necessary data (such as masking and pairing)
-                                to feed into the model and finally evaluatng the models.
-                            </p>
-                            <a href="https://github.com/Alvi-Rahman/Natural-Language-Processing-Specialization/blob/master/4.%20Natural%20Language%20Processing%20with%20Attention%20Models/Week%203/Question%20Answering%20Using%20Bert.ipynb"
-                                target="_blank">View Project</a>
-                        </div>
-
-                    </div>
-                    <div class="project shadow-large item_dev">
-                        <div class="project-image">
-                            <img src="AI_project_images/transformerNews.png" width="500px" />
-                        </div>
-
-                        <div style="padding:10px ;">
-                            <h3>Transformer Summarizer</h3>
-                            <p>
-                                In this project my task was to summerize news articles using self made transformers model.
-                                The dataset used was from <a
-                                    href="https://www.tensorflow.org/datasets/catalog/cnn_dailymail">cnn_dailymail</a>.
-                                Implementing both dot product attention and casual attention I built a complete langiage
-                                model which was used to summerize the texts given as input. Finally using greedy decoding as
-                                evaluation metrics I evaluated the model's performance.
-                            </p>
-                            <a href="https://github.com/Alvi-Rahman/Natural-Language-Processing-Specialization/blob/master/4.%20Natural%20Language%20Processing%20with%20Attention%20Models/Week%202/Text%20Summerization%20Using%20Transformers%20models.ipynb"
-                                target="_blank">View Project</a>
-                        </div>
-
-                    </div>
-                    <div class="project shadow-large item_dev">
-                        <div class="project-image">
-                            <img src="images/project.jpg" />
-                        </div>
-
-                        <div style="padding:10px ;">
-                            <h3>Project Name Here</h3>
-                            <p>
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur in iaculis ex. Etiam
-                                volutpat laoreet
-                                urna. Morbi ut tortor nec nulla commodo malesuada sit amet vel lacus. Fusce eget efficitur
-                                libero. Morbi
-                                dapibus porta quam laoreet placerat.
-                            </p>
-                            <a href="#">View Project</a>
-                        </div>
-
-                    </div>
-                    <div class="project shadow-large item_dev">
-                        <div class="project-image">
-                            <img src="images/project.jpg" />
-                        </div>
-
-                        <div style="padding:10px ;">
-                            <h3>Project Name Here</h3>
-                            <p>
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur in iaculis ex. Etiam
-                                volutpat laoreet
-                                urna. Morbi ut tortor nec nulla commodo malesuada sit amet vel lacus. Fusce eget efficitur
-                                libero. Morbi
-                                dapibus porta quam laoreet placerat.
-                            </p>
-                            <a href="#">View Project</a>
-                        </div>
-
-                    </div>
-                </div>
-                <div class="arrows">
-                    <button id="arrowL_dev" class="btn btn-primary" style="background-color: #e4e4ea;">
-                        <i class="fas fa-less-than" style="justify-content: center;"></i>
-                    </button>
-                    <button id="arrowR_dev" class="btn btn-primary" style="background-color: #e4e4ea;">
-                        <i class="fas fa-greater-than"></i>
-                    </button>
-                </div>
-                <div>
-                    <a href="all_ai_projects.html" target="_blank">
-                        <button class="btn btn-success"> See All Projects</button>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div> -->
-
-    <div id="development" class="background-alt">
-        <h2 class="heading">Development</h2>
-        <div class="container">
-
-            <div id="row">
-
-                <div class='background-alt'>
-                    <ul class="cards">
-                        <li class="cards_item">
-                            <div class="card">
-                                <div class="card_image px-lg-5"><img src="https://static.wixstatic.com/media/a7b3d3_49772fc4ff984f1185bfa3fd4f33fca7~mv2.jpg/v1/fill/w_308,h_150,al_c,lg_1,q_80,enc_auto/logo_edited.jpg" alt="" width="310">
-                                </div>
-                                <div class="card_content">
-                                    <h2 class="card_title">PRmax</h2>
-                                    <p class="card_text">MEDIA DATABASE,  PR DISTRIBUTION <br> MEDIA & SOCIAL MEDIA MONITORING AND ANALYSIS SOFTWARE </p>
-                                    <a href="https://app.prmax.co.uk/start" target="_blank">
-                                        <button class="btn-custom">Visit Site</button>
-                                    </a>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="cards_item">
-                            <div class="card">
-                                <div class="card_image px-lg-5"><img src="development_images/zak.png" alt="" width="310">
-                                </div>
-                                <div class="card_content">
-                                    <h2 class="card_title">Zoos Of Karnataka</h2>
-                                    <p class="card_text">Explore The Zoos of Karnataka <br> Wild Life | Adopt | Donate </p>
-                                    <a href="https://www.zoosofkarnataka.com/" target="_blank">
-                                        <button class="btn-custom">Visit Site</button>
-                                    </a>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="cards_item">
-                            <div class="card">
-                                <div class="card_image"><img src="development_images/Upay.jpg" alt="img" width="270px">
-                                </div>
-                                <div class="card_content">
-                                    <h2 class="card_title">UPAY (Backend)</h2>
-                                    <p class="card_text">উপায় (upay) - an easy, secured, and innovative financial solution
-                                        app.</p>
-                                    <div class="d-flex justify-content-center">
-                                        <a href="https://upaybd.com" target="_blank">
-                                            <button class="btn-custom mr-2">Site</button>
-                                        </a>
-    <!--                                    <a href="https://play.google.com/store/apps/details?id=bd.com.upay.customer"-->
-    <!--                                       target="_blank">-->
-    <!--                                        <button class="btn-custom">Android</button>-->
-    <!--                                    </a>-->
-    <!--                                    <a href="https://apps.apple.com/us/app/upay-finance-and-payments/id1576179329"-->
-    <!--                                       target="_blank">-->
-    <!--                                        <button class="btn-custom ml-2">IOS</button>-->
-    <!--                                    </a>-->
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="cards_item">
-                            <div class="card">
-                                <div class="card_image"><img src="development_images/gz-image.svg" alt="img" width="270px">
-                                </div>
-                                <div class="card_content">
-                                    <h2 class="card_title">Go Zayaan (Backend)</h2>
-                                    <p class="card_text">The next generation traveling Platform!</p>
-                                    <div class="d-flex justify-content-around">
-                                        <a href="https://gozayaan.com" target="_blank">
-                                            <button class="btn-custom">Site</button>
-                                        </a>
-    <!--                                    <a href="https://play.google.com/store/apps/details?id=com.gozayaan.app"-->
-    <!--                                       target="_blank">-->
-    <!--                                        <button class="btn-custom">App</button>-->
-    <!--                                    </a>-->
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="cards_item">
-                            <div class="card">
-                                <div class="card_image"><img src="development_images/idesk-logo.png"/></div>
-                                <div class="card_content">
-                                    <h2 class="card_title">iDesk360</h2>
-                                    <p class="card_text">Customer support system | Social media management tool</p>
-                                    <div class="d-flex justify-content-around">
-                                        <a href="https://admin.idesk360.com" target="_blank">
-                                            <button class="btn-custom">Admin</button>
-                                        </a>
-                                        <a href="https://app.idesk360.com" target="_blank">
-                                            <button class="btn-custom">Agent</button>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="cards_item">
-                            <div class="card">
-                                <div class="card_image"><img src="development_images/GSMRIDERS-01.png"></div>
-                                <div class="card_content">
-                                    <h2 class="card_title">GSM Riders</h2>
-                                    <p class="card_text">Smart Phones and Quality Technology Review | News | Rumour</p>
-                                    <a href="https://gsmriders.com" target="_blank">
-                                        <button class="btn-custom">Visit Site</button>
-                                    </a>
-                                </div>
-                            </div>
-                        </li>
-    <!--                    <li class="cards_item">-->
-    <!--                        <div class="card">-->
-    <!--                            <div class="card_image"><img src="development_images/innovative-everyday.png">-->
-    <!--                            </div>-->
-    <!--                            <div class="card_content">-->
-    <!--                                <h2 class="card_title">Innovative Everyday</h2>-->
-    <!--                                <p class="card_text">Technology | Learning | Innovation Blog </p>-->
-    <!--                                <a href="https://www.innovative-everyday.com/" target="_blank">-->
-    <!--                                    <button class="btn-custom">Visit Site</button>-->
-    <!--                                </a>-->
-    <!--                            </div>-->
-    <!--                        </div>-->
-    <!--                    </li>-->
-                        <li class="cards_item">
-                            <div class="card">
-                                <div class="card_image"><img src="development_images/Octocat.png">
-                                </div>
-                                <div class="card_content">
-                                    <h2 class="card_title">Find Out More on My Github</h2>
-                                    <p class="card_text"></p>
-                                    <a href="https://github.com/Alvi-Rahman/" target="_blank">
-                                        <button class="btn-custom">Visit
-                                            GitHub
-                                        </button>
-                                    </a>
-                                </div>
-                            </div>
-                        </li>
-                        <!-- <li class="cards_item">
-                            <div class="card">
-                                <div class="card_image"><img src="AI_project_images/transformerNews.png"></div>
-                                <div class="card_content">
-                                    <h2 class="card_title">Transformer Summarizer</h2>
-                                    <p class="card_text">Built a transformer language model to summerize news articles</p>
-                                    <a href="https://github.com/Alvi-Rahman/Natural-Language-Processing-Specialization/blob/master/4.%20Natural%20Language%20Processing%20with%20Attention%20Models/Week%202/Text%20Summerization%20Using%20Transformers%20models.ipynb"
-                                        target="_blank"><button class="btn btn-primary">View Project</button></a>
-
-                                </div>
-                            </div>
-                        </li> -->
-                        <!-- <li class="cards_item">
-                            <div class="card">
-                                <div class="card_image"><img src="https://picsum.photos/500/300/?image=17"></div>
-                                <div class="card_content">
-                                    <h2 class="card_title">Card Grid Layout</h2>
-                                    <p class="card_text">Demo of pixel perfect pure CSS simple responsive card grid layout
-                                    </p>
-                                    <button class="btn btn-primary">View Project</button>
-                                </div>
-                            </div>
-                        </li> -->
-                        <!-- <li class="cards_item">
-                            <div class="card">
-                                <div class="card_image"><img src="https://picsum.photos/500/300/?image=2"></div>
-                                <div class="card_content">
-                                    <h2 class="card_title">Card Grid Layout</h2>
-                                    <p class="card_text">Demo of pixel perfect pure CSS simple responsive card grid layout
-                                    </p>
-                                    <button class="btn btn-primary">View Project</button>
-                                </div>
-                            </div>
-                        </li> -->
-                    </ul>
-                </div>
-
-
-                <!-- <div>
-                    <a href="all_ai_projects.html" target="_blank">
-                        <button class="btn btn-success"> See All Projects</button>
-                    </a>
-                </div> -->
-            </div>
-        </div>
+    <div class="h3m reveal">## certifications</div>
+    <div class="certs reveal">
+      <a class="chip" href="certifications/Takrim Rahman Albi.pdf" target="_blank" rel="noopener">1st runner-up · Datathon</a>
+      <a class="chip" href="https://www.coursera.org/account/accomplishments/specialization/certificate/HWRUULQ5GVYE" target="_blank" rel="noopener">Deep Learning</a>
+      <a class="chip" href="https://www.coursera.org/account/accomplishments/specialization/certificate/8PA6MCEUR6ZR" target="_blank" rel="noopener">NLP</a>
+      <a class="chip" href="https://www.coursera.org/account/accomplishments/specialization/certificate/QCCYR6T39MXA" target="_blank" rel="noopener">GANs</a>
+      <a class="chip" href="https://www.coursera.org/account/accomplishments/specialization/certificate/HVFC2UWZULP9" target="_blank" rel="noopener">TensorFlow Developer</a>
+      <a class="chip" href="https://www.coursera.org/account/accomplishments/specialization/certificate/MQNJU6DYQ8MV" target="_blank" rel="noopener">Big Data</a>
+      <a class="chip" href="https://www.coursera.org/account/accomplishments/specialization/certificate/ZFXH3QZJX7EU" target="_blank" rel="noopener">Self-Driving Cars</a>
+      <a class="chip" href="https://www.coursera.org/account/accomplishments/specialization/certificate/KGJ3PG7QUET3" target="_blank" rel="noopener">AI for Medicine</a>
+      <a class="chip" href="https://www.coursera.org/account/accomplishments/certificate/R72TGPRKDNN6" target="_blank" rel="noopener">Stanford ML</a>
+      <a class="chip" href="https://www.coursera.org/account/accomplishments/certificate/Y9PZY3GRDGLT" target="_blank" rel="noopener">AWS Fundamentals</a>
+      <a class="chip" href="certifications/Takrim-Rahman-Albi-birds.pdf" target="_blank" rel="noopener">BIRDS Workshop</a>
     </div>
 
-
-    <div id="certification">
-        <div class="popular-items pt-50">
-            <div class="container py-5">
-                <div class="text-center pb-3">
-                    <h2 class="heading">Certifications</h2>
-                </div>
-                <div class="row">
-                    <div class="col-lg-4 col-md-6 col-sm-6 p-4">
-                        <div class="single-popular-items mb-50 text-center wow fadeInUp" data-wow-duration="1s"
-                             data-wow-delay=".1s">
-                            <div class="popular-img">
-                                <img src="certifications/1st-runner-up.png" alt="">
-                                <div class="img-cap">
-                                    <span>1st Runner-up in Datathon</span>
-                                </div>
-                                <div class="favorit-items">
-                                    <a href="certifications/Takrim Rahman Albi.pdf"
-                                       class="btn-custom" target="_blank">View</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 p-4">
-                        <div class="single-popular-items mb-50 text-center wow fadeInUp" data-wow-duration="1s"
-                             data-wow-delay=".1s">
-                            <div class="popular-img">
-                                <img src="certifications/deep-learning.png" alt="">
-                                <div class="img-cap">
-                                    <span>Deep-Learning Specialization</span>
-                                </div>
-                                <div class="favorit-items">
-                                    <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/HWRUULQ5GVYE"
-                                       class="btn-custom" target="_blank">View</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 p-4">
-                        <div class="single-popular-items mb-50 text-center wow fadeInUp" data-wow-duration="1s"
-                             data-wow-delay=".2s">
-                            <div class="popular-img">
-                                <img src="certifications/gan.png" alt="">
-                                <div class="img-cap">
-                                    <span>GAN Specialization</span>
-                                </div>
-                                <div class="favorit-items">
-                                    <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/QCCYR6T39MXA"
-                                       class="btn-custom" target="_blank">View</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 p-4">
-                        <div class="single-popular-items mb-50 text-center wow fadeInUp" data-wow-duration="1s"
-                             data-wow-delay=".4s">
-                            <div class="popular-img">
-                                <img src="certifications/big-data.png" alt="">
-                                <div class="img-cap">
-                                    <span>Big Data Specialization</span>
-                                </div>
-                                <div class="favorit-items">
-                                    <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/MQNJU6DYQ8MV"
-                                       class="btn-custom" target="_blank">View</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 p-4">
-                        <div class="single-popular-items mb-50 text-center wow fadeInUp" data-wow-duration="1s"
-                             data-wow-delay=".4s">
-                            <div class="popular-img">
-                                <img src="certifications/self-driving-car.png" alt="">
-                                <div class="img-cap">
-                                    <span>Self-Driving-Car Specialization</span>
-                                </div>
-                                <div class="favorit-items">
-                                    <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/ZFXH3QZJX7EU"
-                                       class="btn-custom" target="_blank">View</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 p-4">
-                        <div class="single-popular-items mb-50 text-center wow fadeInUp" data-wow-duration="1s"
-                             data-wow-delay=".4s">
-                            <div class="popular-img">
-                                <img src="certifications/tensorflow-developer.png" alt="">
-                                <div class="img-cap">
-                                    <span>Tensorflow Developer Certificate</span>
-                                </div>
-                                <div class="favorit-items">
-                                    <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/HVFC2UWZULP9"
-                                       class="btn-custom" target="_blank">View</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 p-4">
-                        <div class="single-popular-items mb-50 text-center wow fadeInUp" data-wow-duration="1s"
-                             data-wow-delay=".4s">
-                            <div class="popular-img">
-                                <img src="certifications/ai-for-medicine.png" alt="">
-                                <div class="img-cap">
-                                    <span>AI for Medicine</span>
-                                </div>
-                                <div class="favorit-items">
-                                    <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/KGJ3PG7QUET3"
-                                       class="btn-custom" target="_blank">View</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 p-4">
-                        <div class="single-popular-items mb-50 text-center wow fadeInUp" data-wow-duration="1s"
-                             data-wow-delay=".4s">
-                            <div class="popular-img">
-                                <img src="certifications/stanford-machine-learning.png" alt="">
-                                <div class="img-cap">
-                                    <span>Stanford Machine-Learning</span>
-                                </div>
-                                <div class="favorit-items">
-                                    <a href="https://www.coursera.org/account/accomplishments/certificate/R72TGPRKDNN6"
-                                       class="btn-custom" target="_blank">View</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 p-4">
-                        <div class="single-popular-items mb-50 text-center wow fadeInUp" data-wow-duration="1s"
-                             data-wow-delay=".4s">
-                            <div class="popular-img">
-                                <img src="certifications/nlp-specialization.png" alt="">
-                                <div class="img-cap">
-                                    <span>NLP Specialization</span>
-                                </div>
-                                <div class="favorit-items">
-                                    <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/8PA6MCEUR6ZR"
-                                       class="btn-custom" target="_blank">View</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 p-4">
-                        <div class="single-popular-items mb-50 text-center wow fadeInUp" data-wow-duration="1s"
-                             data-wow-delay=".4s">
-                            <div class="popular-img">
-                                <img src="certifications/ai-for-everyone.png" alt="">
-                                <div class="img-cap">
-                                    <span>AI for Everyone</span>
-                                </div>
-                                <div class="favorit-items">
-                                    <a href="https://www.coursera.org/account/accomplishments/certificate/G8GPXTELXBJL"
-                                       class="btn-custom" target="_blank">View</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 p-4">
-                        <div class="single-popular-items mb-50 text-center wow fadeInUp" data-wow-duration="1s"
-                             data-wow-delay=".4s">
-                            <div class="popular-img">
-                                <img src="certifications/aws-fundamentals.png" alt="">
-                                <div class="img-cap">
-                                    <span>AWS Fundamentals</span>
-                                </div>
-                                <div class="favorit-items">
-                                    <a href="https://www.coursera.org/account/accomplishments/certificate/Y9PZY3GRDGLT"
-                                       class="btn-custom" target="_blank">View</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 p-4">
-                        <div class="single-popular-items mb-50 text-center wow fadeInUp" data-wow-duration="1s"
-                             data-wow-delay=".4s">
-                            <div class="popular-img">
-                                <img src="certifications/birds-workshop.png" alt="">
-                                <div class="img-cap">
-                                    <span>BIRDS Workshop</span>
-                                </div>
-                                <div class="favorit-items">
-                                    <a href="certifications/Takrim-Rahman-Albi-birds.pdf" class="btn-custom"
-                                       target="_blank">View</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="h3m reveal">## education</div>
+    <div class="edu">
+      <div class="card glow reveal"><div class="yr">2021 – 2022</div><h3>MSc Computer Science (Merit)</h3><p>Kingston University London · Data Science specialism</p></div>
+      <div class="card glow reveal"><div class="yr">2016 – 2020</div><h3>BSc Computer Science &amp; Engineering</h3><p>BRAC University · thesis on a blockchain-based information transaction and depository framework</p></div>
     </div>
-    <!-- <div id="skills">
-        <h2 class="heading">Skills</h2>
-        <h3 class="pb-4 text-dark">Language | Framework | Database</h3>
-        <ul>
-            <li>Python</li>
-            <li>JavaScript</li>
-            <li>Java</li>
-            <li>C</li>
-            <li>C++</li>
-            <li>PHP</li>
-            <li>Matlab</li>
-            <br>
-            <li>Django</li>
-            <li>Laravel</li>
-            <li>Node.js</li>
-            <li>React</li>
-            <br>
-            <li>MongoDB</li>
-            <li>MySQL</li>
-            <li>Firebase</li>
-            <li>Sqlite</li>
-            <li>PostgreSQL</li>
+  </div>
+</section>
 
-        </ul>
-
-        <h3 class="p-4 text-dark">Data Science | AI | Frameworks</h3>
-        <ul>
-            <li>Machine Learning</li>
-            <li>Data Pre-Processing</li>
-            <li>EDA</li>
-            <li>Deep Learning</li>
-            <li>Computer Vision</li>
-            <li>Sequence Models</li>
-            <li>PHP</li>
-            <li>Matlab</li>
-            <br>
-            <li>Django</li>
-            <li>Laravel</li>
-            <li>Node.js</li>
-            <li>React</li>
-            <br>
-            <li>MongoDB</li>
-            <li>MySQL</li>
-            <li>Firebase</li>
-            <li>Sqlite</li>
-            <li>PostgreSQL</li>
-
-        </ul>
-    </div> -->
-    <!-- End #skills -->
-
-    <div id="contact">
-        <h2>Get in Touch</h2>
-        <form id="contact-form"
-              action="https://formspree.io/f/mgedovak"
-              method="POST">
-
-            <input type="email" name="_replyto" id="_replyto" placeholder="Enter Your Email Address" required>
-            <input type="text" name="_subject" id="_subject" placeholder="Subject of Your Email" required>
-            <textarea name="message" id="_message" placeholder="Your message" required></textarea>
-            <!--                <button type="submit" onclick="sendMail()">Send</button>-->
-            <button type="submit">Send</button>
-        </form>
-        <!-- End #contact-form -->
-    </div>
-    <!-- End #contact -->
-
-    <footer style="background-color: #0D0D0D;">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-5 copyright">
-                    <p>
-                        Copyright &copy; 2022 Takrim Rahman Albi
-                    </p>
-                </div>
-                <div class="col-sm-2 top">
-                            <span id="to-top">
-                                <i class="fa fa-chevron-up" aria-hidden="true"></i>
-                            </span>
-                </div>
-                <div class="col-sm-5 social">
-                    <ul>
-                        <li>
-                            <a href="https://github.com/Alvi-Rahman/" target="_blank"><i class="fa fa-github"
-                                                                                         aria-hidden="true"></i></a>
-                        <li>
-                            <a href="https://stackoverflow.com/users/14564040/takrim-rahman-albi/" target="_blank"><i
-                                    class="fa fa-stack-overflow" aria-hidden="true"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://www.linkedin.com/in/takrim-rahman-albi/" target="_blank"><i
-                                    class="fa fa-linkedin" aria-hidden="true"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://www.facebook.com/alvi.rahman.001/" target="_blank"><i class="fa fa-facebook"
-                                                                                                   aria-hidden="true"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://twitter.com/Alvi_Rahman_/" target="_blank"><i class="fa fa-twitter"
-                                                                                           aria-hidden="true"></i></a>
-                        </li>
-
-                    </ul>
-                </div>
-            </div>
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">07.</span><h2>contact</h2><span class="rule"></span><span class="cmt">// ssh takrim@london</span></div>
+    <div class="contact">
+      <div class="reveal">
+        <h3>Let's build something<br>that holds up in production.</h3>
+        <p>Open to senior backend, AI and platform engineering roles. LinkedIn or email is the quickest way to reach me.</p>
+        <div class="links">
+          <a href="mailto:takrim.rahman.albi@gmail.com"><span class="k">email</span>takrim.rahman.albi@gmail.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <a href="https://www.linkedin.com/in/takrim-rahman-albi/" target="_blank" rel="noopener"><span class="k">linkedin</span>in/takrim-rahman-albi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <a href="https://github.com/Alvi-Rahman" target="_blank" rel="noopener"><span class="k">github</span>@Alvi-Rahman<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <a href="https://stackoverflow.com/users/14564040/takrim-rahman-albi/" target="_blank" rel="noopener"><span class="k">stack</span>stackoverflow/takrim-rahman-albi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         </div>
-    </footer>
-    <!-- End footer -->
+      </div>
+      <form class="term reveal" id="contactForm" action="https://formspree.io/f/mgedovak" method="POST">
+        <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">send-message.sh</span></div>
+        <div class="term-body">
+          <div class="field"><label for="f-name">name:</label><input id="f-name" name="name" required autocomplete="name" placeholder="Ada Lovelace"></div>
+          <div class="field"><label for="f-email">email:</label><input id="f-email" name="_replyto" type="email" required autocomplete="email" placeholder="ada@example.com"></div>
+          <div class="field"><label for="f-msg">msg:</label><textarea id="f-msg" name="message" required placeholder="Hi Takrim, ..."></textarea></div>
+          <button class="btn primary send" type="submit">./send --now</button>
+          <div class="form-msg" id="formMsg" role="status"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-    <script src="js/scripts.min.js"></script>
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Takrim Rahman Albi · hand-written HTML, CSS &amp; JS · no frameworks</span>
+    <span>press <kbd id="modKey2">⌘</kbd> <kbd>K</kbd> to navigate · <a href="#top">↑ top</a></span>
+  </div>
+</footer>
 
-    <script src="js/jquery-3.4.1.min.js"></script>
-    <script src="js/clean-blog.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="cmdk-box">
+    <div class="cmdk-in"><span>❯</span><input id="cmdkInput" placeholder="type a command or section…" autocomplete="off" spellcheck="false"></div>
+    <ul id="cmdkList"></ul>
+    <div class="foot"><span>↑↓ navigate</span><span>↵ run</span><span>esc close</span></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$('#yr').textContent = new Date().getFullYear();
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+if (!isMac) { $('#modKey').textContent = 'Ctrl'; $('#modKey2').textContent = 'Ctrl'; }
 
-    <script>
-        $(document).ready(function () {
+/* ---------- network background ---------- */
+const cv = $('#net'), ctx = cv.getContext('2d');
+let W, H, pts = [], mouse = {x:-999, y:-999};
+function size(){
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W*dpr; cv.height = H*dpr; cv.style.width = W+'px'; cv.style.height = H+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const n = Math.min(90, Math.floor(W*H/17000));
+  pts = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.28, vy:(Math.random()-.5)*.28}));
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  for (const p of pts){
+    p.x += p.vx; p.y += p.vy;
+    if (p.x<0||p.x>W) p.vx*=-1;
+    if (p.y<0||p.y>H) p.vy*=-1;
+  }
+  for (let i=0;i<pts.length;i++){
+    const a = pts[i];
+    for (let j=i+1;j<pts.length;j++){
+      const b = pts[j], dx=a.x-b.x, dy=a.y-b.y, d=dx*dx+dy*dy;
+      if (d < 16000){ ctx.strokeStyle = `rgba(122,162,255,${.13*(1-d/16000)})`; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+    }
+    const mx=a.x-mouse.x, my=a.y-mouse.y, md=mx*mx+my*my;
+    if (md < 32000){ ctx.strokeStyle = `rgba(78,242,194,${.4*(1-md/32000)})`; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(160,190,255,.55)'; ctx.fillRect(a.x-1,a.y-1,2,2);
+  }
+  if (!reduce) requestAnimationFrame(draw);
+}
+size(); draw();
+addEventListener('resize', size);
+addEventListener('mousemove', e => { mouse.x=e.clientX; mouse.y=e.clientY; });
 
-            let offset = 5;
-            let item = $('div.item'), //Cache your DOM selector
-                visible = 1, //Set the number of items that will be visible
-                index = 0, //Starting index
-                endIndex = (item.length / visible) - 1; //End index
+/* ---------- nav, progress, active link ---------- */
+const nav = $('#nav'), prog = $('#progress');
+function onScroll(){
+  nav.classList.toggle('scrolled', scrollY > 20);
+  const h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (h>0 ? scrollY/h*100 : 0) + '%';
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+$('#menuBtn').onclick = () => $('#navLinks').classList.toggle('open');
+$$('#navLinks a').forEach(a => a.addEventListener('click', () => $('#navLinks').classList.remove('open')));
+const sections = $$('main section');
+function markActive(){
+  const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  let cur = atBottom ? sections[sections.length-1] : null;
+  if (!cur) for (const s of sections) if (s.getBoundingClientRect().top <= innerHeight*.4) cur = s;
+  $$('#navLinks a').forEach(a => a.classList.toggle('active', !!cur && a.getAttribute('href') === '#'+cur.id));
+}
+addEventListener('scroll', markActive, {passive:true}); markActive();
 
-            $('button#arrowR').click(function () {
-                // alert($('.item').css('margin-left'));
-                // let item = $('.item');
-                let w = parseInt(item.css('width').split('p')[0]);
-                let ml = parseInt(item.css('margin').split('p')[0]);
-                let mr = parseInt(item.css('margin').split('p')[0]);
-                let total = '-=' + (w + (ml + mr) * offset) + 'px';
-                // alert(total)
-                if (index < endIndex) {
-                    index++;
-                    item.animate({'left': total});
+/* ---------- reveal + counters ---------- */
+const rev = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); rev.unobserve(e.target); } }), {threshold:.12});
+$$('.reveal').forEach(el => rev.observe(el));
+function fmt(v, el){
+  const dec = +(el.dataset.dec||0);
+  if (el.dataset.fmt === 'k') return Math.round(v).toLocaleString('en-GB');
+  return v.toFixed(dec);
+}
+const cnt = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cnt.unobserve(e.target);
+  const el = e.target, end = +el.dataset.count, t0 = performance.now(), dur = 1400;
+  if (reduce){ el.textContent = fmt(end, el); return; }
+  (function step(t){ const k = Math.min(1,(t-t0)/dur), ease = 1-Math.pow(1-k,3); el.textContent = fmt(end*ease, el); if (k<1) requestAnimationFrame(step); })(t0);
+}), {threshold:.5});
+$$('[data-count]').forEach(el => cnt.observe(el));
 
-                }
-            });
+/* ---------- card glow follows mouse ---------- */
+$$('.card.glow').forEach(c => c.addEventListener('mousemove', e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', (e.clientX-r.left)+'px'); c.style.setProperty('--my', (e.clientY-r.top)+'px');
+}));
 
-            $('button#arrowL').click(function () {
-                let item = $('.item');
-                let w = parseInt(item.css('width').split('p')[0]);
-                let ml = parseInt(item.css('margin').split('p')[0]);
-                let mr = parseInt(item.css('margin').split('p')[0]);
-                let total = '+=' + (w + (ml + mr) * offset) + 'px';
-                if (index > 0) {
-                    index--;
-                    item.animate({'left': total});
-                }
-            });
+/* ---------- typed roles ---------- */
+const roles = ['ai & full-stack engineer','building mcp servers and llm agents','backend at 10M+ records/day','payments that never charge twice','java · python · typescript · go on aws'];
+const typedEl = $('#typed');
+if (reduce) typedEl.textContent = roles[0];
+else (async function loop(){
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  for (let i=0;;i=(i+1)%roles.length){
+    const r = roles[i];
+    for (let j=1;j<=r.length;j++){ typedEl.textContent = r.slice(0,j); await sleep(42+Math.random()*40); }
+    await sleep(1900);
+    for (let j=r.length;j>=0;j--){ typedEl.textContent = r.slice(0,j); await sleep(18); }
+    await sleep(250);
+  }
+})();
 
-        });
+/* ---------- terminal session ---------- */
+const script = [
+  ['cmd','whoami'],
+  ['out','<span class="hl">takrim</span> · ai &amp; full-stack engineer · london, uk'],
+  ['cmd','cat stack.yml'],
+  ['out','<span class="k">ai</span>:    [<span class="s">langgraph</span>, <span class="s">claude-agent-sdk</span>, <span class="s">mcp</span>, <span class="s">bedrock</span>]\n<span class="k">lang</span>:  [<span class="s">python</span>, <span class="s">java</span>, <span class="s">typescript</span>, <span class="s">go</span>]\n<span class="k">infra</span>: [<span class="s">aws</span>, <span class="s">eks</span>, <span class="s">terraform</span>, <span class="s">kafka</span>, <span class="s">postgres</span>]'],
+  ['cmd','gh pr list --merged --author @me | wc -l'],
+  ['out','<span class="v">690+</span>   <span class="c"># at scrub ai, plus 130+ reviews</span>'],
+  ['cmd','curl -s api/ingest-mcp/stats'],
+  ['out','{ <span class="k">"docs_per_month"</span>: <span class="v">1000</span>, <span class="k">"row_match"</span>: <span class="s">"100%"</span> }'],
+  ['cmd','uptime'],
+  ['out','<span class="hl">99.95%</span> · on-call · postmortems written'],
+];
+const tb = $('#termBody');
+function render(full){
+  if (full){ tb.innerHTML = script.map(([t,s]) => t==='cmd' ? `<span class="ps">❯ </span><span class="cmd">${s}</span>\n` : `<span class="out">${s}</span>\n`).join('') + '<span class="ps">❯ </span><span class="cursor"></span>'; return; }
+  (async () => {
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    await sleep(500);
+    let html = '';
+    for (const [t,s] of script){
+      if (t==='cmd'){
+        for (let i=1;i<=s.length;i++){ tb.innerHTML = html + `<span class="ps">❯ </span><span class="cmd">${s.slice(0,i)}</span><span class="cursor"></span>`; await sleep(30+Math.random()*35); }
+        html += `<span class="ps">❯ </span><span class="cmd">${s}</span>\n`; await sleep(220);
+      } else { html += `<span class="out">${s}</span>\n`; tb.innerHTML = html; await sleep(420); }
+    }
+    tb.innerHTML = html + '<span class="ps">❯ </span><span class="cursor"></span>';
+  })();
+}
+render(reduce);
 
-    </script>
+/* ---------- open source PRs (static, refreshed from the GitHub API) ---------- */
+const prs = [
+  ['pydantic/pydantic',14225,'merged','Respect repr=False on the root field of RootModel','Hidden values set with Field(repr=False) stay out of reprs and logs.'],
+  ['pydantic/pydantic',14223,'merged','Exclude InitVar fields from the serialization JSON schema','Dataclass InitVar fields no longer appear in the serialization schema.'],
+  ['algorithmicsuperintelligence/openevolve',588,'merged','Apply --api-base to the configured models','--api-base on its own now reaches every configured model instead of being silently ignored.'],
+  ['headroomlabs-ai/headroom',4637,'merged','Resolve tiktoken encoding for gateway-prefixed model ids','Ids like openai/gpt-4o get the right encoding, instead of over-counting CJK text by about a third.'],
+  ['remsky/Kokoro-FastAPI',585,'merged','Only check download_format when a download link is requested','Requests without a download link no longer fail validation.'],
+  ['vercel/next.js',101198,'open','Interpolate query-only navigation when asPath has a query string','Fixes a 15.5 Pages Router regression where a query-only router.push kept the old dynamic segment.'],
+  ['NVIDIA/SkillSpector',1019,'open','Flag downloads executed through command or process substitution','Catches bash -c "$(curl …)" and bash <(curl …) variants without flagging quoted text.'],
+  ['algorithmicsuperintelligence/openevolve',587,'open','Save the final checkpoint at the iteration reached','The last checkpoint now matches the iteration the run actually got to.'],
+];
+const ICON = {
+  merged:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M5.45 5.15A2.5 2.5 0 1 0 4 5.95v4.1a2.5 2.5 0 1 0 1.5 0V8.4a4 4 0 0 0 3.5 2.1h1.05a2.5 2.5 0 1 0 0-1.5H9A2.5 2.5 0 0 1 6.5 6.5v-.05a2.5 2.5 0 0 0-1.05-1.3zM4.75 4.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm0 9a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7.5-3a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>',
+  open:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.12v5.26a2.25 2.25 0 1 1-1.5 0V5.37a2.25 2.25 0 0 1-1.5-2.12zm1.5 9.5a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0zM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zM10 2.5l2-2v1.5h.25A2.75 2.75 0 0 1 15 4.75v5.88a2.25 2.25 0 1 1-1.5 0V4.75c0-.69-.56-1.25-1.25-1.25H12V5l-2-2.5zm2.5 10.25a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0z"/></svg>',
+  closed:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M3.25 1A2.25 2.25 0 0 1 4 5.37v5.26a2.25 2.25 0 1 1-1.5 0V5.37A2.25 2.25 0 0 1 3.25 1zm0 10.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zm0-9a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zm9.5 5.5a.75.75 0 0 1 .75.75v2.88a2.25 2.25 0 1 1-1.5 0V8.75a.75.75 0 0 1 .75-.75zm0 3.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zM10.97 1.47a.75.75 0 0 1 1.06 0l.72.72.72-.72a.75.75 0 1 1 1.06 1.06l-.72.72.72.72a.75.75 0 1 1-1.06 1.06l-.72-.72-.72.72a.75.75 0 1 1-1.06-1.06l.72-.72-.72-.72a.75.75 0 0 1 0-1.06z"/></svg>'
+};
+const LABEL = {merged:'merged', open:'in review', closed:'closed'};
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function drawPRs(){
+  const order = {merged:0, open:1, closed:2};
+  $('#prList').innerHTML = [...prs].sort((a,b) => order[a[2]]-order[b[2]]).map(([repo,n,st,t,d]) => {
+    const [owner,name] = repo.split('/');
+    return `<a class="pr st-${st}" href="https://github.com/${repo}/pull/${n}" target="_blank" rel="noopener">${ICON[st]}
+      <div><div class="repo">${esc(owner)}/<b>${esc(name)}</b> #${n}</div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></div>
+      <span class="badge">${LABEL[st]}</span></a>`;
+  }).join('');
+}
+drawPRs();
+Promise.all(prs.map(p => fetch(`https://api.github.com/repos/${p[0]}/pulls/${p[1]}`, {headers:{Accept:'application/vnd.github+json'}})
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(j => { p[2] = j.merged_at ? 'merged' : (j.state === 'open' ? 'open' : 'closed'); })))
+  .then(() => { drawPRs(); $('#liveFlag').classList.add('on'); $('#liveText').textContent = 'live · github api'; })
+  .catch(() => { $('#liveText').textContent = 'status as of Dec 2026'; });
 
+/* ---------- contact form ---------- */
+$('#contactForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, msg = $('#formMsg');
+  msg.style.color = 'var(--muted)'; msg.textContent = '> sending…';
+  try {
+    const r = await fetch(f.action, {method:'POST', body:new FormData(f), headers:{Accept:'application/json'}});
+    if (!r.ok) throw 0;
+    f.reset(); msg.style.color = 'var(--mint)'; msg.textContent = '> 200 OK · message delivered. I will reply soon.';
+  } catch { msg.style.color = 'var(--rose)'; msg.textContent = '> error · please email takrim.rahman.albi@gmail.com instead.'; }
+});
 
-    <script>
-        function sendMail() {
-            // console.log($('#_replyto').val());
-            // console.log($('#_message').val());
+/* ---------- toast ---------- */
+let tt; function toast(s){ const t=$('#toast'); t.textContent=s; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),1800); }
 
-            var subject = $('#_subject').val()
-            var message = $('#_message').val()
-            window.open('mailto:alvirahmanwork@gmail.com?subject=' + subject + '&body=' + message + '');
+/* ---------- command palette ---------- */
+const go = id => () => document.getElementById(id).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+const open = url => () => window.open(url, '_blank', 'noopener');
+const cmds = [
+  ['about','section',go('about')],['experience','section',go('experience')],['selected systems','section',go('systems')],
+  ['open source','section',go('open-source')],['stack','section',go('stack')],['research & earlier ml','section',go('research')],['contact','section',go('contact')],
+  ['copy email','action',() => navigator.clipboard.writeText('takrim.rahman.albi@gmail.com').then(() => toast('✓ email copied'))],
+  ['download cv','action',open('CV_Takrim_Rahman_Albi.pdf')],
+  ['open github','link',open('https://github.com/Alvi-Rahman')],['open linkedin','link',open('https://www.linkedin.com/in/takrim-rahman-albi/')],
+  ['open insurance-docs-mcp','link',open('https://github.com/Alvi-Rahman/insurance-docs-mcp')],
+  ['back to top','action',go('top')],
+];
+const pal = $('#cmdk'), inp = $('#cmdkInput'), list = $('#cmdkList');
+let sel = 0, shown = cmds;
+function paint(){
+  const q = inp.value.trim().toLowerCase();
+  shown = cmds.filter(c => !q || c[0].includes(q) || q.split(' ').every(w => c[0].includes(w)));
+  sel = Math.min(sel, Math.max(0, shown.length-1));
+  list.innerHTML = shown.length ? shown.map((c,i) => `<li data-i="${i}" class="${i===sel?'sel':''}"><span>${c[0]}</span><span class="g">${c[1]}</span></li>`).join('') : '<li><span>no match · try "contact"</span></li>';
+}
+function openPal(){ pal.classList.add('open'); inp.value=''; sel=0; paint(); inp.focus(); }
+function closePal(){ pal.classList.remove('open'); }
+function run(i){ const c = shown[i]; if (!c) return; closePal(); c[2](); }
+$('#cmdkBtn').onclick = openPal;
+inp.addEventListener('input', () => { sel=0; paint(); });
+list.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) run(+li.dataset.i); });
+list.addEventListener('mousemove', e => { const li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== sel){ sel = +li.dataset.i; paint(); } });
+pal.addEventListener('click', e => { if (e.target === pal) closePal(); });
+addEventListener('keydown', e => {
+  const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName) && document.activeElement !== inp;
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); pal.classList.contains('open') ? closePal() : openPal(); return; }
+  if (e.key === '/' && !typing && !pal.classList.contains('open')){ e.preventDefault(); openPal(); return; }
+  if (!pal.classList.contains('open')) return;
+  if (e.key === 'Escape') closePal();
+  else if (e.key === 'ArrowDown'){ e.preventDefault(); sel = (sel+1) % Math.max(1,shown.length); paint(); }
+  else if (e.key === 'ArrowUp'){ e.preventDefault(); sel = (sel-1+shown.length) % Math.max(1,shown.length); paint(); }
+  else if (e.key === 'Enter'){ e.preventDefault(); run(sel); }
+});
 
-        }
-    </script>
-    <!-- <script src="https://smtpjs.com/v3/smtp.js"></script>
-    <script>
-        function sendMail() {
-            Email.send("albirahman7@gmail.com",
-                    "alvirahmanwork@gmail.com",
-                    "Query",
-                    "this is the body",
-                    { token: "63cb3a19-2684-44fa-b76f-debf422d8b00" })
-                    .then(function (message) {
-                    alert("mail sent successfully")
-                });
-        }
-    </script> -->
-
-    <!-- <script>
-        function sendMail() {
-            var from = $('#_replyto').val()
-            var message = $('#_message').val()
-            Email.send({
-                Host: "smtp.gmail.com",
-                Username: from,
-                Password: "",
-                To: 'alvirahmanwork@gmail.com',
-                From: from,
-                Subject: "Query",
-                Body: message,
-            })
-                .then(function (message) {
-                    alert("mail sent successfully")
-                });
-        }
-    </script> -->
-
-    </body>
-
+console.log('%c❯ hey, you opened devtools. say hi: takrim.rahman.albi@gmail.com', 'color:#4ef2c2;font-family:monospace;font-size:13px');
+})();
+</script>
+</body>
 </html>
